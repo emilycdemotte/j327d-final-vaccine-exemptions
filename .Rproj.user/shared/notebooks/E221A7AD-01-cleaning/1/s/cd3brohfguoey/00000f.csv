@@ -1,0 +1,3 @@
+"0","exemptions_wide |> write_rds(""data-processed/01-county-exemptions-wide.rds"")"
+"0",""
+"0","exemptions_clean |> write_rds(""data-processed/01-county-exemptions-long.rds"")"

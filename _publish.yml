@@ -1,0 +1,4 @@
+- source: project
+  quarto-pub:
+    - id: 5d0818d4-5f2e-42b5-b204-06694bb14ccc
+      url: 'https://emily-demotte.quarto.pub/final-project'

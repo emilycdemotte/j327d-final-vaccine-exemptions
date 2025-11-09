@@ -1,0 +1,5 @@
+"0","exemptions_county_travis <- exemptions_county_long |> "
+"0","  filter(county == ""TRAVIS"" | county == ""TEXAS"") |> "
+"0","  mutate(school_year = school_year |> str_remove(""x""))"
+"0",""
+"0","exemptions_county_travis"

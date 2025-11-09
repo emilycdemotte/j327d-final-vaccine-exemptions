@@ -1,0 +1,8 @@
+"0","exemptions_private <- exemptions_name |> "
+"0","  filter(!str_detect(new_facility_name, ""ISD"")) |> "
+"0","  group_by(new_facility_name) |> "
+"0","  filter(n_distinct(school_year) == 6) |> "
+"0","  tail(60)"
+"0","  "
+"0",""
+"0","exemptions_private"

@@ -1,0 +1,6 @@
+"0","private_plot <- ggplot(exemptions_private, aes(x = school_year, y = percentage)) +"
+"0","  geom_point() +"
+"0","  geom_line(aes(group = new_facility_name, color = new_facility_name))  +"
+"0","  facet_wrap(~ new_facility_name)"
+"0",""
+"0","private_plot"

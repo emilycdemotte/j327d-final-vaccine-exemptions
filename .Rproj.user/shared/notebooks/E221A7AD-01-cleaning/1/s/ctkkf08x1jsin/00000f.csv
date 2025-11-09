@@ -1,0 +1,29 @@
+"0","exemptions_k12_raw |> "
+"0","  mutate(across(!county, parse_number)) |> "
+"0","  pivot_longer("
+"0","    cols = !county,"
+"0","    names_to = ""ac_year"","
+"0","    values_to = ""percent"") |> "
+"0","  mutate("
+"0","    percent = parse_number(),"
+"0","    ac_year = str_remove(ac_year, ""x""),"
+"0","    year = str_sub(ac_year, 6, 9))"
+"2","Warning: [38;5;232mThere were 11 warnings in `mutate()`.
+The first warning was:[39m
+[38;5;232m[36mℹ[38;5;232m In argument: `across(!county, parse_number)`.[39m
+Caused by warning:
+[33m![39m 2 parsing failures.
+row col expected actual
+ 51  -- a number   NR**
+151  -- a number   NR**
+[38;5;232m[36mℹ[38;5;232m Run ]8;;ide:run:dplyr::last_dplyr_warnings()dplyr::last_dplyr_warnings()]8;; to see the 10 remaining warnings.[39m"
+"1","[1m[33mError[39m in `mutate()`:[22m
+[38;5;232m[36mℹ[38;5;232m In argument: `percent = parse_number()`.[39m
+[1mCaused by error in `parse_number()`:[22m
+[33m![39m argument ""x"" is missing, with no default
+Backtrace:
+[90m  1. [39m[1mdplyr[22m::mutate(...)
+[90m  8. [39m[1mreadr[22m::parse_number()
+[90m  9. [39mreadr::parse_vector(...)
+[90m 10. [39m[1mbase[22m::stopifnot(is.character(x))
+"

@@ -1,0 +1,422 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "J 327D Reporting with Data Final Project: Nonmedical vaccine exemption rates among K-12 students in Texas on the rise",
+    "section": "",
+    "text": "Nonmedical vaccine exemption rates for Texas schoolchildren are on the rise in both public and private schools across the state amid growing public sentiments of vaccine skepticism. Over the past 11 school years, the percentage of K-12 students in Texas with nonmedical, or conscientious, exemptions to at least one vaccine more than tripled, according to data from the Texas Department of State Health Services. In the years following the onset of the COVID-19 pandemic, these rates saw sharp increases.\nPublishable chart:\n\nConscientious vaccine exemption data for school-aged children in Texas is collected each year by the Annual Survey of Immunization Status, which is mailed to approximately 1,200 public school districts and 1,000 accredited private schools in the state. Although the survey is mandated by law, the data is self reported, and not all schools participate each year, according to the department. Additionally, the data is limited by some variation in the names recorded for schools from year to year. While the county-level data includes the 2013-2014 through 2023-2024 school years, the district-level data includes only the 2018-2019 through 2023-2024 school years. The data can be found here: https://www.dshs.texas.gov/immunizations/data/school/conscientious-exemptions\nFirst introduced by the Texas legislature in 2003, conscientious vaccine exemptions allow parents to request vaccine exemptions for their children beyond medical or religious necessity. According to the health services department, K-12 students in Texas must receive up to seven different immunizations for various illnesses in order to enroll in school, including Polio, Measles, Mumps, and Rubella (MMR) and Tetanus.\nOut of Texas’ 254 counties, 236 saw an increase vaccine exemptions rates between the 2013-2014 and 2023-2024 school years, including the state’s most populous counties. Crosby and Bell counties saw the largest increase, with 23 and 18.3 percentage points, respectively.\nPublishable chart:\n\nThe percentage of a population that must be vaccinated against a disease in order to achieve herd immunity varies by disease, according to the World Health Organization. However, measles, which the state of Texas has seen a record-breaking 646 cases of since late January as of April 25, requires at least 95% of a population to be vaccinated in order to achieve herd immunity. Since the 2018-2019 school year, both private and public schools in Texas have seen an increase in the number of schools with nonmedical exemption rates over 5%, not including religious exemptions.\nIn 2018-2019 school year, 163 out of 1,191 private schools and public charter schools, or 13.7%, reported rates over 5%. This number jumped to 229 schools, or 19.2%, for the 2023-2024 school year.\nAlthough public independent school districts consistently report lower exemption rates than private and public charter schools, they have also seen increases in exemption rates statewide. In the 2018-2019 school year, only 20 out of 1,052, or less than 2% of districts reported exemption rates over 5%. This number jumped to 109 districts, or 10.4%, for the 2023-2024 school year.\nOther findings from our data analysis include:\n\nFor the 2013-2014 school year, 24 out of Texas’ 254 counties reported that zero percent of K-12 students had a conscientious exemption to at least one vaccine. At 5%, Lampasas county held the largest percentage of students with exemptions. However, for the 2023-2024 school year, only two counties reported that zero percent of students had exemptions, and the largest percentage jumped to 23.7% in Crosby county.\nOut of over 1,000 public independent school districts in the state of Texas, at least 796 reported an increase in the percentage of K-12 students with vaccine exemptions between the 2018-2019 and 2023-2024 school years. Loop ISD in Gaines County saw the largest increase, from 13% in the 2018-2019 school year to 48% in the 2023-2024 school year. As of the 2023-2024 school year, the district had only 143 students total. Gaines County, located in in West Texas, has been the epicenter of the recent measles outbreak with over 60% of the state’s cases. Of the two school-aged children who have died from the outbreak, at least one was confirmed to be a resident of Gaines County. Both children were unvaccinated.\nBetween the 2013-2014 and 2023-2024 school years, Travis county has maintained a higher nonmedical vaccine exemption rate than the statewide average for K-12 students, despite a narrowing gap. For the 2023-2024 school year, 2.8% of K-12 students in Travis county held nonmedical vaccine exemptions, compared to the state average of 2.3%.\n\nPublishable chart:\n\n\nMost public independent school districts in Travis county have not seen major changes in the percentage of K-12 students with vaccine exemptions between the 2018-2019 and 2023-2024 school years, with Austin ISD and Eanes ISD decreasing slightly in rate and Del Valle ISD and Manor ISD increasing slightly in rate. However, Lake Travis ISD and Pflugerville ISD saw more dramatic changes, with Lake Travis increasing from 3.82% to 5.11% and Pflugerville decreasing from 1.8% to 0.3%.\nPrivate and public charter schools in Travis county seem to vary significantly in trends for the percentage of K-12 students with vaccine exemptions. Many have not seen significant changes in the past five years. Still, they retain exemption rates that are overwhelmingly higher than that of public independent school districts in the county.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html",
+    "href": "01-cleaning.html",
+    "title": "Cleaning",
+    "section": "",
+    "text": "library(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.1.4     ✔ readr     2.1.5\n✔ forcats   1.0.0     ✔ stringr   1.5.1\n✔ ggplot2   3.5.1     ✔ tibble    3.2.1\n✔ lubridate 1.9.4     ✔ tidyr     1.3.1\n✔ purrr     1.0.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(janitor)\n\n\nAttaching package: 'janitor'\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\nlibrary(readxl)",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#setup",
+    "href": "01-cleaning.html#setup",
+    "title": "Cleaning",
+    "section": "",
+    "text": "library(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.1.4     ✔ readr     2.1.5\n✔ forcats   1.0.0     ✔ stringr   1.5.1\n✔ ggplot2   3.5.1     ✔ tibble    3.2.1\n✔ lubridate 1.9.4     ✔ tidyr     1.3.1\n✔ purrr     1.0.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(janitor)\n\n\nAttaching package: 'janitor'\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\nlibrary(readxl)",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#importing-tir-data",
+    "href": "01-cleaning.html#importing-tir-data",
+    "title": "Cleaning",
+    "section": "Importing TIR data",
+    "text": "Importing TIR data\nAlthough we decided I will not be using this data for the project, I wanted to keep this code in my notebook to refer back to in the future.\nImporting the Texas Immunization Registry data downloaded from the Texas Department of State Health Services.\n\ntir_raw &lt;- read_csv(\"data-raw/tir.csv\") |&gt; \n  clean_names()\n\nRows: 158346 Columns: 6\n── Column specification ────────────────────────────────────────────────────────\nDelimiter: \",\"\nchr (5): County, Month, Age at Vaccination, Vaccine of Interest, Number of V...\ndbl (1): Year\n\nℹ Use `spec()` to retrieve the full column specification for this data.\nℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#glimpsing-at-the-data",
+    "href": "01-cleaning.html#glimpsing-at-the-data",
+    "title": "Cleaning",
+    "section": "Glimpsing at the data",
+    "text": "Glimpsing at the data\n\ntir_raw |&gt; glimpse()\n\nRows: 158,346\nColumns: 6\n$ county                 &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\",…\n$ year                   &lt;dbl&gt; 2020, 2020, 2020, 2020, 2020, 2020, 2020, 2020,…\n$ month                  &lt;chr&gt; \"January\", \"January\", \"January\", \"January\", \"Ja…\n$ age_at_vaccination     &lt;chr&gt; \"0 to 24 months\", \"0 to 24 months\", \"2-8 years\"…\n$ vaccine_of_interest    &lt;chr&gt; \"Pediatric MMR\", \"All Other\", \"Pediatric MMR\", …\n$ number_of_vaccinations &lt;chr&gt; \"30\", \"657\", \"28\", \"68\", \"24\", \"25\", \"23\", \"**\"…",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#creating-a-real-date",
+    "href": "01-cleaning.html#creating-a-real-date",
+    "title": "Cleaning",
+    "section": "Creating a real date",
+    "text": "Creating a real date\n\ntir_date &lt;- tir_raw |&gt;\n  mutate(\n    date = my(paste(month, year, sep = \" \")),\n    date_mo_label = month(date, label = TRUE)\n  ) |&gt; \n  rename(\n    date_year = year\n  )\n\ntir_date |&gt; distinct(age_at_vaccination) |&gt; arrange(age_at_vaccination)",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#creating-a-factor-for-age-ranges",
+    "href": "01-cleaning.html#creating-a-factor-for-age-ranges",
+    "title": "Cleaning",
+    "section": "Creating a factor for age ranges",
+    "text": "Creating a factor for age ranges\n\ntir_factor &lt;- tir_date |&gt; \n  mutate(\n   age_inorder = fct_inorder(age_at_vaccination)\n  ) \n\ntir_factor",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#fixing-numbers",
+    "href": "01-cleaning.html#fixing-numbers",
+    "title": "Cleaning",
+    "section": "Fixing numbers",
+    "text": "Fixing numbers\n\ntir_number &lt;- tir_factor |&gt; mutate(\n  number_of_vaccinations = parse_number(number_of_vaccinations)\n)\n\nWarning: There was 1 warning in `mutate()`.\nℹ In argument: `number_of_vaccinations = parse_number(number_of_vaccinations)`.\nCaused by warning:\n! 34462 parsing failures.\nrow col expected actual\n  8  -- a number     **\n 17  -- a number     **\n 26  -- a number     **\n 32  -- a number     **\n 36  -- a number     **\n... ... ........ ......\nSee problems(...) for more details.\n\ntir_number |&gt; glimpse()\n\nRows: 158,346\nColumns: 9\n$ county                 &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\",…\n$ date_year              &lt;dbl&gt; 2020, 2020, 2020, 2020, 2020, 2020, 2020, 2020,…\n$ month                  &lt;chr&gt; \"January\", \"January\", \"January\", \"January\", \"Ja…\n$ age_at_vaccination     &lt;chr&gt; \"0 to 24 months\", \"0 to 24 months\", \"2-8 years\"…\n$ vaccine_of_interest    &lt;chr&gt; \"Pediatric MMR\", \"All Other\", \"Pediatric MMR\", …\n$ number_of_vaccinations &lt;dbl&gt; 30, 657, 28, 68, 24, 25, 23, NA, 40, 30, 555, 2…\n$ date                   &lt;date&gt; 2020-01-01, 2020-01-01, 2020-01-01, 2020-01-01…\n$ date_mo_label          &lt;ord&gt; Jan, Jan, Jan, Jan, Jan, Jan, Jan, Jan, Jan, Fe…\n$ age_inorder            &lt;fct&gt; 0 to 24 months, 0 to 24 months, 2-8 years, 2-8 …",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#importing-exemption-data",
+    "href": "01-cleaning.html#importing-exemption-data",
+    "title": "Cleaning",
+    "section": "Importing exemption data",
+    "text": "Importing exemption data\nImporting the K-12 conscientious exemptions by county data downloaded from the Texas Department of State Health Services. It provides the percent of students with conscientious exemptions to at least one vaccine in each school district by school year. The data is collected from the Annual Survey of Immunization Status, which is sent to approximately 1,200 school districts and 1,000 accredited private schools in Texas. Although it is mandated by law, districts must self-report, so not all schools participate.\n\nexemptions_raw &lt;- read_excel(\"data-raw/2013_2024_Conscientious_Exemptions_K12.xlsx\",\n           skip = 3) |&gt; \n  clean_names()\n\nexemptions_raw",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#pivoting-longer",
+    "href": "01-cleaning.html#pivoting-longer",
+    "title": "Cleaning",
+    "section": "Pivoting longer",
+    "text": "Pivoting longer\n\nexemptions_pivot &lt;- exemptions_raw |&gt; \n  mutate(across(!county, parse_number)) |&gt; \n  pivot_longer(\n    cols = !county,\n    names_to = \"school_year\",\n    values_to = \"percentage\"\n  )\n\nWarning: There were 11 warnings in `mutate()`.\nThe first warning was:\nℹ In argument: `across(!county, parse_number)`.\nCaused by warning:\n! 2 parsing failures.\nrow col expected actual\n 51  -- a number   NR**\n151  -- a number   NR**\nℹ Run `dplyr::last_dplyr_warnings()` to see the 10 remaining warnings.\n\nexemptions_pivot",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#cleaning-up",
+    "href": "01-cleaning.html#cleaning-up",
+    "title": "Cleaning",
+    "section": "Cleaning up",
+    "text": "Cleaning up\n\nexemptions_clean &lt;- exemptions_pivot |&gt; \n  mutate(\n    school_year = school_year |&gt; str_remove(\"x\"), \n    school_year = school_year |&gt; str_replace(\"_\", \"-\"),\n    school_year = school_year |&gt; str_remove(\"_percent\"),\n    school_end_year = school_year |&gt; str_sub(6, 9),\n    percentage = (percentage * 100) |&gt; round_half_up(2)\n  )\n\nexemptions_clean",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#pivoting-wider-for-plotting-purposes",
+    "href": "01-cleaning.html#pivoting-wider-for-plotting-purposes",
+    "title": "Cleaning",
+    "section": "Pivoting wider for plotting purposes",
+    "text": "Pivoting wider for plotting purposes\n\nexemptions_wide &lt;- exemptions_clean |&gt; \n  select(county, school_end_year, percentage)  |&gt; \n  pivot_wider(names_from = school_end_year, values_from = percentage) |&gt; \n  clean_names() |&gt; \n  filter(!str_detect(county, \"Annual\")) |&gt; \n  mutate(county = str_to_upper(county)) \n\nexemptions_wide",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#exporting-k-12-exemptions-by-county-data-both-wide-and-long",
+    "href": "01-cleaning.html#exporting-k-12-exemptions-by-county-data-both-wide-and-long",
+    "title": "Cleaning",
+    "section": "Exporting K-12 exemptions by county data (both wide and long)",
+    "text": "Exporting K-12 exemptions by county data (both wide and long)\n\nexemptions_wide |&gt; write_rds(\"data-processed/01-county-exemptions-wide.rds\")\n\nexemptions_clean |&gt; write_rds(\"data-processed/01-county-exemptions-long.rds\")",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#importing-k-12-exemptions-by-district-data",
+    "href": "01-cleaning.html#importing-k-12-exemptions-by-district-data",
+    "title": "Cleaning",
+    "section": "Importing K-12 exemptions by district data",
+    "text": "Importing K-12 exemptions by district data\nImporting the K-12 conscientious exemptions by district data downloaded from the Texas Department of State Health Services. It provides the percent of students with conscientious exemptions to at least one vaccine in each school district by school year. The data is collected from the Annual Survey of Immunization Status, which is sent to approximately 1,200 school districts and 1,000 accredited private schools in Texas. Although it is mandated by law, districts must self-report, so not all schools participate.\n2018-2019\n\ndistrict_18_19_raw &lt;- read_excel(\"data-raw/2018-2019-Conscientious-Exemptions-by-School-District_1.xlsx\", skip = 2, col_names = c(\"county\", \"facility_name\", \"percentage\"))\n\ndistrict_18_19_raw |&gt; glimpse()\n\nRows: 1,788\nColumns: 3\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ facility_name &lt;chr&gt; \"Cayuga ISD\", \"Elkhart ISD\", \"Frankston ISD\", \"Neches IS…\n$ percentage    &lt;chr&gt; \"0.021800\", \"0.003200\", \"0.017500\", \"0.014200\", \"0.00840…\n\n\n2019-2020\n\ndistrict_19_20_raw &lt;- read_excel(\"data-raw/2019-2020-K-12-Conscientious-Exemptions-by-District.xlsx\", skip = 1, col_names = c(\"county\", \"facility_name\", \"percentage\"))\n\ndistrict_19_20_raw |&gt; glimpse()\n\nRows: 1,777\nColumns: 3\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ facility_name &lt;chr&gt; \"CAYUGA ISD\", \"ELKHART ISD\", \"FRANKSTON ISD\", \"NECHES IS…\n$ percentage    &lt;chr&gt; \"2.5600000000000001E-2\", \"6.0000000000000001E-3\", \"1.95E…\n\n\n2020-2021\n\ndistrict_20_21_raw &lt;- read_excel(\"data-raw/2020-2021-Conscientious-Exemptions-by-District.xlsx\", skip = 1, col_names = c(\"county\", \"facility_name\", \"percentage\"))\n\ndistrict_20_21_raw |&gt; glimpse()\n\nRows: 1,736\nColumns: 3\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ facility_name &lt;chr&gt; \"CAYUGA ISD\", \"ELKHART ISD\", \"FRANKSTON ISD\", \"PALESTINE…\n$ percentage    &lt;chr&gt; \"0.028400\", \"0.005400\", \"0.019300\", \"0.010300\", \"0.01150…\n\n\n2021-2022\n\ndistrict_21_22_raw &lt;- read_excel(\"data-raw/21-22_K-12_Conscientious_Exemptions_by_District.xlsx\", skip = 1, col_names = c(\"county\", \"facility_name\", \"percentage\"))\n\ndistrict_21_22_raw |&gt; glimpse()\n\nRows: 1,743\nColumns: 3\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ facility_name &lt;chr&gt; \"CAYUGA ISD\", \"NECHES ISD\", \"SLOCUM ISD\", \"FRANKSTON ISD…\n$ percentage    &lt;dbl&gt; 0.0297, 0.0243, 0.0209, 0.0198, 0.0166, 0.0103, 0.0082, …\n\n\n2022-2023\n\ndistrict_22_23_raw &lt;- read_excel(\"data-raw/22-23_K-12_Conscientious_Exemptions_by_District.xlsx\", skip = 1, col_names = c(\"county\", \"school_type\", \"facility_name\", \"percentage\"))\n\ndistrict_22_23_raw |&gt; glimpse()\n\nRows: 2,229\nColumns: 4\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ school_type   &lt;chr&gt; \"Public School\", \"Public School\", \"Public School\", \"Publ…\n$ facility_name &lt;chr&gt; \"CAYUGA ISD\", \"ELKHART ISD\", \"FRANKSTON ISD\", \"NECHES IS…\n$ percentage    &lt;dbl&gt; 0.0295, 0.0042, 0.0210, 0.0103, 0.0179, 0.0398, 0.0113, …\n\n\n2023-2024\n\ndistrict_23_24_raw &lt;- read_excel(\"data-raw/23-24_K-12_Conscientious_Exemptions_by_District.xlsx\", skip = 2, col_names = c(\"county\", \"school_type\", \"facility_name\", \"percentage\"))\n\ndistrict_23_24_raw |&gt; glimpse()\n\nRows: 1,694\nColumns: 4\n$ county        &lt;chr&gt; \"Anderson\", \"Anderson\", \"Anderson\", \"Anderson\", \"Anderso…\n$ school_type   &lt;chr&gt; \"Public School\", \"Public School\", \"Public School\", \"Publ…\n$ facility_name &lt;chr&gt; \"CAYUGA ISD\", \"ELKHART ISD\", \"FRANKSTON ISD\", \"NECHES IS…\n$ percentage    &lt;dbl&gt; 0.0365, 0.0197, 0.0310, 0.0266, 0.0170, 0.0443, 0.0101, …",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#cleaning-up-the-values",
+    "href": "01-cleaning.html#cleaning-up-the-values",
+    "title": "Cleaning",
+    "section": "Cleaning up the values",
+    "text": "Cleaning up the values\n2018-2019\n\ndistrict_18_19_clean &lt;- district_18_19_raw |&gt; \n  mutate(\n    across(percentage, parse_number),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county))\n\nWarning: There was 1 warning in `mutate()`.\nℹ In argument: `across(percentage, parse_number)`.\nCaused by warning:\n! 28 parsing failures.\nrow col expected                                                   actual\n 61  -- a number Percentage of Students with a\nConscientious Exemption\n125  -- a number Percentage of Students with a\nConscientious Exemption\n189  -- a number Percentage of Students with a\nConscientious Exemption\n253  -- a number Percentage of Students with a\nConscientious Exemption\n317  -- a number Percentage of Students with a\nConscientious Exemption\n... ... ........ ........................................................\nSee problems(...) for more details.\n\ndistrict_18_19_clean\n\n\n  \n\n\n\n2019-2020\n\ndistrict_19_20_clean &lt;- district_19_20_raw |&gt; mutate(\n    across(percentage, parse_number),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county))\n\nWarning: There was 1 warning in `mutate()`.\nℹ In argument: `across(percentage, parse_number)`.\nCaused by warning:\n! 33 parsing failures.\nrow col expected                                                   actual\n 53  -- a number Percentage of Students\nwith a Conscientious Exemption\n106  -- a number Percentage of Students\nwith a Conscientious Exemption\n159  -- a number Percentage of Students\nwith a Conscientious Exemption\n212  -- a number Percentage of Students\nwith a Conscientious Exemption\n265  -- a number Percentage of Students\nwith a Conscientious Exemption\n... ... ........ ........................................................\nSee problems(...) for more details.\n\ndistrict_19_20_clean\n\n\n  \n\n\n\n2020-2021\n\ndistrict_20_21_clean &lt;- district_20_21_raw |&gt; mutate(\n    across(percentage, parse_number),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county))\n\nWarning: There was 1 warning in `mutate()`.\nℹ In argument: `across(percentage, parse_number)`.\nCaused by warning:\n! 32 parsing failures.\nrow col expected                                                   actual\n 53  -- a number Percentage of Students with a Conscientious\nExemption\n106  -- a number Percentage of Students with a Conscientious\nExemption\n159  -- a number Percentage of Students with a Conscientious\nExemption\n212  -- a number Percentage of Students with a Conscientious\nExemption\n265  -- a number Percentage of Students with a Conscientious\nExemption\n... ... ........ ........................................................\nSee problems(...) for more details.\n\ndistrict_20_21_clean\n\n\n  \n\n\n\n2021-2022\n\n district_21_22_clean &lt;- district_21_22_raw |&gt;  mutate(\n    percentage = parse_number(as.character(percentage)),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county))\ndistrict_21_22_clean\n\n\n  \n\n\n\n2022-2023\n\ndistrict_22_23_clean &lt;- district_22_23_raw |&gt;  mutate(\n    percentage = parse_number(as.character(percentage)),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county)) \ndistrict_22_23_clean\n\n\n  \n\n\n\n2023-2024\n\ndistrict_23_24_clean &lt;- district_23_24_raw |&gt;  mutate(\n    percentage = parse_number(as.character(percentage)),\n    percentage = (percentage * 100) |&gt; round_half_up(2),\n    facility_name = str_to_upper(facility_name),\n    county = str_to_upper(county)\n    )\ndistrict_23_24_clean",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#renaming-the-columns",
+    "href": "01-cleaning.html#renaming-the-columns",
+    "title": "Cleaning",
+    "section": "Renaming the columns",
+    "text": "Renaming the columns\n\ndistrict_18_19_name &lt;- district_18_19_clean |&gt; rename(x2019 = percentage)\ndistrict_19_20_name &lt;- district_19_20_clean |&gt; rename(x2020 = percentage)\ndistrict_20_21_name &lt;- district_20_21_clean |&gt; rename(x2021 = percentage)\ndistrict_21_22_name &lt;- district_21_22_clean |&gt; rename(x2022 = percentage)\ndistrict_22_23_name &lt;- district_22_23_clean |&gt; rename(x2023 = percentage)\ndistrict_23_24_name &lt;- district_23_24_clean |&gt; rename(x2024 = percentage)",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#filtering-to-remove-duplicate-header-columns",
+    "href": "01-cleaning.html#filtering-to-remove-duplicate-header-columns",
+    "title": "Cleaning",
+    "section": "Filtering to remove duplicate header columns",
+    "text": "Filtering to remove duplicate header columns\n\ndistrict_18_19_cleaner &lt;- district_18_19_name |&gt; filter(!county == \"COUNTY\",\n!str_detect(county, \"Annual\")) \ndistrict_19_20_cleaner &lt;- district_19_20_name |&gt; filter(!county == \"COUNTY\", !str_detect(county, \"Annual\")) \ndistrict_20_21_cleaner &lt;- district_20_21_name |&gt; filter(!county == \"COUNTY\", !str_detect(county, \"Annual\")) \ndistrict_21_22_cleaner &lt;- district_21_22_name |&gt; filter(!county == \"COUNTY\", !str_detect(county, \"Annual\")) \ndistrict_22_23_cleaner &lt;- district_22_23_name |&gt; filter(!county == \"COUNTY\", !str_detect(county, \"Annual\")) \ndistrict_23_24_cleaner &lt;- district_23_24_name |&gt; filter(!county == \"COUNTY\", !str_detect(county, \"Annual\"))",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#creating-a-list-of-the-datasets",
+    "href": "01-cleaning.html#creating-a-list-of-the-datasets",
+    "title": "Cleaning",
+    "section": "Creating a list of the datasets",
+    "text": "Creating a list of the datasets\n\ndistricts_list &lt;- list(district_18_19_cleaner, district_19_20_cleaner, district_20_21_cleaner, district_21_22_cleaner, district_22_23_cleaner, district_23_24_cleaner)",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#joining-the-data-sets",
+    "href": "01-cleaning.html#joining-the-data-sets",
+    "title": "Cleaning",
+    "section": "Joining the data sets",
+    "text": "Joining the data sets\nReference for reduce function: https://purrr.tidyverse.org/reference/reduce.html\n\ndistricts_joined &lt;- reduce(districts_list, full_join, by = c(\"county\", \"facility_name\"))\n\ndistricts_joined",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#cleaning-up-the-joined-data",
+    "href": "01-cleaning.html#cleaning-up-the-joined-data",
+    "title": "Cleaning",
+    "section": "Cleaning up the joined data",
+    "text": "Cleaning up the joined data\nCombining the school_type columns into one column and reordering the columns.\nReference for coalesce function: https://dplyr.tidyverse.org/reference/coalesce.html\n\ndistricts_clean &lt;- districts_joined |&gt; mutate(\n  school_type = coalesce(school_type.x, school_type.y)\n) |&gt; select(\n  !c(\"school_type.x\", \"school_type.y\")\n) |&gt; select(\n  county, facility_name, school_type, everything()\n)\n\ndistricts_clean",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "01-cleaning.html#exporting-k-12-exemptions-by-district-data",
+    "href": "01-cleaning.html#exporting-k-12-exemptions-by-district-data",
+    "title": "Cleaning",
+    "section": "Exporting K-12 exemptions by district data",
+    "text": "Exporting K-12 exemptions by district data\n\ndistricts_clean |&gt; write_rds(\"data-processed/01-district-exemptions.rds\")",
+    "crumbs": [
+      "Cleaning"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html",
+    "href": "02-analysis.html",
+    "title": "Analysis",
+    "section": "",
+    "text": "Explore the Texas Department of State Health Services vaccine conscientious exemptions data from the 2013-2014 to 2023-2024 school years by both county and district. The district data is only available from the 2018-2019 to 2023-2024 school years.\n\nWhich counties have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine?\nWhich counties have the largest and smallest exemption rates overall?\nHave any counties seen a decrease in the percentage of students with exemptions?\nWhich counties have reported that zero percent of students have exemptions, and for which years?\nWhich counties have not reported (NA) student exemption rates, and which years?\nWhat is the total change from 2019 to 2024 for all of Texas?\nHave student exemption rates changed from prior to and after when the COVID-19 pandemic began in 2020?\nWhich public school districts have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine? Private schools?\nWhich public school districts have the largest and smallest exemption rates overall? Private schools?\nDid public schools or private schools have higher exemption rates overall? If private, were those schools religious?\nDid any districts/private schools not report for any given year or stop reporting?\nHave any schools reported that zero percent of students have exemptions, and if so, for which years?",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#goals-of-this-notebook",
+    "href": "02-analysis.html#goals-of-this-notebook",
+    "title": "Analysis",
+    "section": "",
+    "text": "Explore the Texas Department of State Health Services vaccine conscientious exemptions data from the 2013-2014 to 2023-2024 school years by both county and district. The district data is only available from the 2018-2019 to 2023-2024 school years.\n\nWhich counties have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine?\nWhich counties have the largest and smallest exemption rates overall?\nHave any counties seen a decrease in the percentage of students with exemptions?\nWhich counties have reported that zero percent of students have exemptions, and for which years?\nWhich counties have not reported (NA) student exemption rates, and which years?\nWhat is the total change from 2019 to 2024 for all of Texas?\nHave student exemption rates changed from prior to and after when the COVID-19 pandemic began in 2020?\nWhich public school districts have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine? Private schools?\nWhich public school districts have the largest and smallest exemption rates overall? Private schools?\nDid public schools or private schools have higher exemption rates overall? If private, were those schools religious?\nDid any districts/private schools not report for any given year or stop reporting?\nHave any schools reported that zero percent of students have exemptions, and if so, for which years?",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#setup",
+    "href": "02-analysis.html#setup",
+    "title": "Analysis",
+    "section": "Setup",
+    "text": "Setup\n\n#| label: setup\n#| message: false\n\nlibrary(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.1.4     ✔ readr     2.1.5\n✔ forcats   1.0.0     ✔ stringr   1.5.1\n✔ ggplot2   3.5.1     ✔ tibble    3.2.1\n✔ lubridate 1.9.4     ✔ tidyr     1.3.1\n✔ purrr     1.0.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(janitor)\n\n\nAttaching package: 'janitor'\n\nThe following objects are masked from 'package:stats':\n\n    chisq.test, fisher.test\n\nlibrary(scales)\n\n\nAttaching package: 'scales'\n\nThe following object is masked from 'package:purrr':\n\n    discard\n\nThe following object is masked from 'package:readr':\n\n    col_factor\n\nlibrary(ggthemes)\nlibrary(DT)\nlibrary(RColorBrewer)\nlibrary(plotly)\n\n\nAttaching package: 'plotly'\n\nThe following object is masked from 'package:ggplot2':\n\n    last_plot\n\nThe following object is masked from 'package:stats':\n\n    filter\n\nThe following object is masked from 'package:graphics':\n\n    layout",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#importing-cleaned-data",
+    "href": "02-analysis.html#importing-cleaned-data",
+    "title": "Analysis",
+    "section": "Importing cleaned data",
+    "text": "Importing cleaned data\n\nexemptions_county &lt;- read_rds(\"data-processed/01-county-exemptions-wide.rds\")\n\nexemptions_district &lt;- read_rds(\"data-processed/01-district-exemptions.rds\")",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#counties-that-did-not-report-exemptions",
+    "href": "02-analysis.html#counties-that-did-not-report-exemptions",
+    "title": "Analysis",
+    "section": "Counties that did not report exemptions",
+    "text": "Counties that did not report exemptions\nPivoting the data longer and filtering for NA values to determine which counties did not report exemptions and for which years.\n\nexemptions_county_long &lt;- exemptions_county |&gt; \n  pivot_longer(\n    cols = !county,\n    names_to = \"school_year\",\n    values_to = \"percentage\"\n  )  \n\nexemptions_county_long |&gt; \n  filter(is.na(percentage)) |&gt; \n  count(county) |&gt; \n  arrange(desc(n)) \n\n\n  \n\n\n\nData takeaway: While 16 out of Texas’ 254 counties did not report student conscientious exemption data to the Annual Survey of Immunization Status for one or more years between the 2013-2014 and 2023-2024 school years, Loving county was the only to not report at all. Located in West Texas, Loving county has a population of only 64 people, according to the 2020 Census.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#counties-that-reported-zero-percent-exemptions",
+    "href": "02-analysis.html#counties-that-reported-zero-percent-exemptions",
+    "title": "Analysis",
+    "section": "Counties that reported zero percent exemptions",
+    "text": "Counties that reported zero percent exemptions\nFiltering for zero percent.\n\nexemptions_county_long |&gt; \n  filter(\n    percentage == \"0\"\n  ) |&gt; \n  count(county) |&gt; \n  arrange(desc(n))\n\n\n  \n\n\n\nData takeaway: Between the 2013-2014 and 2023-2024 school years, 48 out of Texas’ 254 counties reported at least one year that zero percent of students had conscientious exemptions for at least one vaccine, according to data from the Annual Survey of Immunization Status.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#percentage-point-difference-for-all-of-texas",
+    "href": "02-analysis.html#percentage-point-difference-for-all-of-texas",
+    "title": "Analysis",
+    "section": "Percentage point difference for all of Texas",
+    "text": "Percentage point difference for all of Texas\n2014 to 2024 only\nFiltering for Texas, grouping by county and years and summarizing to find the difference in percentage points between the years.\n\nexemptions_county |&gt; \n  filter(county == \"TEXAS\") |&gt; \n  mutate(difference = x2024 - x2014) |&gt; \n  select(county, x2014, x2024, difference) |&gt; \n  filter(difference &gt;= 0) |&gt; \n  arrange(desc(difference))\n\n\n  \n\n\n\nData takeaway: Between the 2013-2014 and 2023-2024 school years, the percentage of K-12 students in Texas with a conscientious exemption to at least one vaccine increased by 1.56 percentage points, according to data from the Annual Survey of Immunization Status.\nAll years included:\nUsing the long data and filtering for Texas and years, grouping by county and using mutate function to find the difference in percentage points between each year.\nReference for lag function: https://dplyr.tidyverse.org/reference/lead-lag.html\n\n exemptions_texas &lt;- exemptions_county_long |&gt; \n  filter(school_year &gt;= \"x2014\") |&gt; \n  group_by(county) |&gt; \n  mutate(difference = percentage - lag(percentage),\n         school_year = school_year |&gt; str_remove(\"x\"), \n         school_year = as.numeric(as.character(school_year))) |&gt; \n  filter(county == \"TEXAS\")\n\nexemptions_texas\n\n\n  \n\n\n\nUsing this for plotting",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#percentage-point-difference-for-each-county",
+    "href": "02-analysis.html#percentage-point-difference-for-each-county",
+    "title": "Analysis",
+    "section": "Percentage point difference for each county",
+    "text": "Percentage point difference for each county\n2014 to 2024 only:\nUsing mutate to find the difference in percentage points between the years.\n\nexemptions_county |&gt; \n  mutate(difference = x2024 - x2014) |&gt; \n  select(county, x2014, x2024, difference) |&gt; \n  filter(difference &gt;= 0) |&gt; \n  arrange(desc(difference))\n\n\n  \n\n\n\nData takeaway: Out of Texas’ 254 counties, 236 saw an increase in the percentage of K-12 students with a conscientious exemption to at least one vaccine between the 2013-2014 and 2023-2024 school years, according to data from the Annual Survey of Immunization Status. Crosby and Bell counties saw the largest increase, with 23 and 18.3 percentage points, respectively.\nAll years included:\nUsing the long data and filtering by year, grouping by county and using mutate function to find the difference in percentage points between each year.\n\nexemptions_county_long |&gt; \n  filter(school_year &gt;= \"x2014\") |&gt; \n  group_by(county) |&gt; \n  mutate(difference = percentage - lag(percentage))\n\n\n  \n\n\n\nRemoving the ‘x’ in front of the school years, turning the school years column into numeric, and filtering for the five most populous counties in Texas to plot with.\n\nexemptions_county_populous &lt;- exemptions_county_long |&gt; \n  filter(school_year &gt;= \"x2014\") |&gt; \n  group_by(county) |&gt; \n  mutate(difference = percentage - lag(percentage),\n         school_year = school_year |&gt; str_remove(\"x\")) |&gt; \n  filter(county %in% c(\"HARRIS\", \"TARRANT\", \"DALLAS\", \"BEXAR\", \"TRAVIS\", \"TEXAS\"))\n\n  \n \n exemptions_county_populous",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#largest-and-smallest-exemption-rates-overall-in-2014-and-2024",
+    "href": "02-analysis.html#largest-and-smallest-exemption-rates-overall-in-2014-and-2024",
+    "title": "Analysis",
+    "section": "Largest and smallest exemption rates overall in 2014 and 2024",
+    "text": "Largest and smallest exemption rates overall in 2014 and 2024\nUsing the long data and filtering for each year, grouping by county, and arranging by ascending and descending percentage value.\n2014:\n\nexemptions_county_long |&gt; \n  filter(school_year == \"x2014\") |&gt; \n  group_by(county) |&gt; \n  arrange(desc(percentage))\n\n\n  \n\n\n\n\nexemptions_county_long |&gt; \n  filter(school_year == \"x2014\") |&gt; \n  group_by(county) |&gt; \n  arrange(percentage) |&gt; \n  filter(percentage == 0)\n\n\n  \n\n\n\n2024:\n\nexemptions_county_long |&gt; \n  filter(school_year == \"x2024\") |&gt; \n  group_by(county) |&gt; \n  arrange(desc(percentage)) |&gt; \n  filter(percentage &gt;= 7)\n\n\n  \n\n\n\n\nexemptions_county_long |&gt; \n  filter(school_year == \"x2024\") |&gt; \n  group_by(county) |&gt;\n  arrange(percentage) |&gt; \n  head()\n\n\n  \n\n\n\nData takeaway: For the 2013-2014 school year, 24 out of Texas’ 254 counties reported that zero percent of K-12 students had a conscientious exemption to at least one vaccine, according to data from the Annual Survey of Immunization Status. At 5 percent, Lampasas county held the largest percentage of students with exemptions. However, for the 2023-2024 school year, only two counties reported that zero percent of students had exemptions, and the largest percentage jumped to 23.7 percent in Crosby county.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#district-specific-data",
+    "href": "02-analysis.html#district-specific-data",
+    "title": "Analysis",
+    "section": "District specific data",
+    "text": "District specific data",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#pivoting-district-data-longer",
+    "href": "02-analysis.html#pivoting-district-data-longer",
+    "title": "Analysis",
+    "section": "Pivoting district data longer",
+    "text": "Pivoting district data longer\nPivoting longer to make analysis easier.\n\nexemptions_district_long &lt;- exemptions_district|&gt; \n  pivot_longer(\n    cols = c(\"x2019\", \"x2020\", \"x2021\", \"x2022\", \"x2023\", \"x2024\"),\n    names_to = \"school_year\",\n    values_to = \"percentage\"\n  )",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#travis-county-and-texas-as-whole",
+    "href": "02-analysis.html#travis-county-and-texas-as-whole",
+    "title": "Analysis",
+    "section": "Travis county and Texas as whole",
+    "text": "Travis county and Texas as whole\nFiltering for Travis county and Texas total and removing the x in front of the school years to plot with.\n\nexemptions_county_travis &lt;- exemptions_county_long |&gt; \n  filter(county == \"TRAVIS\" | county == \"TEXAS\") |&gt; \n  mutate(school_year = school_year |&gt; str_remove(\"x\"))\n\nexemptions_county_travis\n\n\n  \n\n\n\nData takeaway: Between the 2013-2014 and 2023-2024 school years, Travis county has maintained a higher nonmedical vaccine exemption rate than the statewide average for K-12 students, despite a narrowing gap. For the 2023-2024 school year, 2.8% of K-12 students in Travis county held nonmedical vaccine exemptions, compared to the state average of 2.3%.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#percentage-point-difference-for-public-school-isds",
+    "href": "02-analysis.html#percentage-point-difference-for-public-school-isds",
+    "title": "Analysis",
+    "section": "Percentage point difference for public school ISDs",
+    "text": "Percentage point difference for public school ISDs\nUsing mutate to find the difference between the 2018-2019 and 2023-2024 school year exemption rates, filtering for public schools and using str_detect to remove charter schools and include only independent school districts.\n2019 to 2024\n\nexemptions_district_isd &lt;- exemptions_district |&gt; \n  mutate(difference = x2024 - x2019) |&gt; \n  select(county, facility_name, school_type, x2019, x2024, difference) |&gt; \n  filter(str_detect(facility_name, \"ISD\")) |&gt; \n   arrange(desc(x2024))\n \nexemptions_district_isd\n\n\n  \n\n\n\nData takeaway: Out of over 1,000 public independent school districts in the state of Texas, at least 796 reported an increase in the percentage of K-12 students with a conscientious exemption to at least one vaccine between the 2018-2019 and 2023-2024 school years, according to data from the Annual Survey of Immunization Status. Loop ISD in Gaines County saw the largest increase, from 13% in the 2018-2019 school year to 48% in the 2023-2024 school year. As of the 2023-2024 school year, the district had only 143 students total.\nAll years included\n\nexemptions_district_long |&gt; \n  group_by(county, facility_name) |&gt;\n  filter(school_type == \"Public School\",\n         str_detect(facility_name, \"ISD\")) |&gt; \n  mutate(difference = percentage - lag(percentage))\n\n\n  \n\n\n\nMay use this for plotting purposes",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#schools-w-highest-and-lowest-exemption-rates",
+    "href": "02-analysis.html#schools-w-highest-and-lowest-exemption-rates",
+    "title": "Analysis",
+    "section": "Schools w/ highest and lowest exemption rates",
+    "text": "Schools w/ highest and lowest exemption rates\nFiltering for school year and school type, grouping by county and facility name and arranging by descending and ascending percentages to find which schools had the highest and lowest exemption rates in both the 2018-2019 and 2023-2024 school years.\n2019- private and charter:\n\nexemptions_district_long |&gt; \n  filter(school_year == \"x2019\",\n         !str_detect(facility_name, \"ISD\")) |&gt; \n  group_by(county, facility_name) |&gt; \n  filter(percentage &gt; 5) |&gt; \n  arrange(desc(percentage))\n\n\n  \n\n\n\n2019- public independent school districts:\n\nexemptions_district_long |&gt; \n  filter(school_year == \"x2019\",\n         str_detect(facility_name, \"ISD\")) |&gt; \n  group_by(county, facility_name) |&gt; \n  filter(percentage &gt; 5) |&gt; \n  arrange(desc(percentage)) \n\n\n  \n\n\n\n2024 - private and charter schools:\n\nexemptions_district_long |&gt; \n  filter(school_year == \"x2024\",\n         !str_detect(facility_name, \"ISD\")) |&gt; \n  group_by(county, facility_name) |&gt; \n  filter(percentage &gt; 5) |&gt; \n  arrange(desc(percentage)) \n\n\n  \n\n\n\n2024- public independent school districts:\n\nexemptions_district_long |&gt; \n   group_by(county, facility_name) |&gt; \n  filter(school_year == \"x2024\",\n         str_detect(facility_name, \"ISD\")) |&gt; \n  filter(percentage &gt; 5) |&gt; \n  arrange(desc(percentage))\n\n\n  \n\n\n\nData takeaway: Between the 2018-2019 and 2023-2024 school years, both public and private schools in Texas have largely seen a significant increase in the percentage of K-12 students with conscientious exemptions to at least one vaccine, according to data from the Annual Survey of Immunization Status. Overwhelmingly, public charter schools and private schools report higher exemption rates than public independent schools districts.\nIn 2018-2019 school year, 163 out of 1,191, or 13.7% of private schools and public charter schools in Texas that reported exemption rates reported rates over 5%. This number jumped to 229 schools, or 19.2%, for the 2023-2024 school year.\nAlthough public independent school districts consistently report lower exemption rates than private and public chart schools, they have also seen increases statewide. In the 2018-2019 school year, only 20 out of 1,052, or less than 2% of districts that reported exemption rates reported rates over 5%. This number jumped to 109 districts, or 10.4%, for the 2023-2024 school year.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#fixing-repeat-school-names-in-travis-county-for-region-specific-analysis",
+    "href": "02-analysis.html#fixing-repeat-school-names-in-travis-county-for-region-specific-analysis",
+    "title": "Analysis",
+    "section": "Fixing repeat school names in Travis county for region-specific analysis",
+    "text": "Fixing repeat school names in Travis county for region-specific analysis\nFiltering to include only Travis county and using mutate and case_match to rename schools that have been recorded under different names for different years.\n\nexemptions_district_names &lt;- exemptions_district |&gt;\n  filter(county == \"TRAVIS\") |&gt;\n  mutate(\n    new_facility_name = case_match(\n      facility_name,\n      \"TEXAS SCH FOR THE BLIND & VISUALLY IMPAI\" ~ \"TEXAS SCH FOR THE BLIND & VISUALLY IMPAIRED\",\n      \"CATHEDRAL SCHOOL OF ST. MARY\" ~ \"CATHEDRAL SCHOOL OF ST. MARY - AUSTIN\",\n      \"UNIVERSITY OF TEXAS ELEMENTARY CHARTER S\" ~ \"UNIVERSITY OF TEXAS ELEMENTARY CHARTER SCHOOL\",\n      \"ST. LOUIS SCHOOL - AUSTIN\" ~ \"ST. LOUIS CATHOLIC SCHOOL\",\n      \"HARMONY PUBLIC SCHOOLS - CENTRAL TEXAS\" ~ \"HARMONY SCIENCE ACADEMY (AUSTIN)\",\n      \"RAWSON-SAUNDERS SCHOOL\" ~ \"RAWSON SAUNDERS SCHOOL\",\n      \"KIPP AUSTIN PUBLIC SCHOOLS INC\" ~ \"KIPP TEXAS PUBLIC SCHOOLS\",\n      \"REDEEMER LUTHERAN SCHOOL\" ~ \"REDEEMER LUTHERAN SCHOOL AUSTIN\",\n      \"SAN JUAN DIEGO CATHOLIC HIGH SCHOOL\" ~ \"SAN JUAN DIEGO CATHOLIC HIGH SCHOOL - AUSTIN\",\n      \"\nVERITAS ACADEMY\" ~ \"VERITAS ACADEMY (NAUMS)\",\n.default = facility_name\n    ) ,\n.after = facility_name\n  )\n\nexemptions_district_names",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#change-in-exemption-rates-for-travis-county-schools",
+    "href": "02-analysis.html#change-in-exemption-rates-for-travis-county-schools",
+    "title": "Analysis",
+    "section": "Change in exemption rates for Travis county schools",
+    "text": "Change in exemption rates for Travis county schools\nRemoving the facility_name column, pivoting the data longer, grouping and arranging by new_facility_name and school_year, filtering to remove rows where percentage is NA, and using mutate and str_remove to remove the x from in front of each school year.\nAll schools\n\nexemptions_name &lt;- exemptions_district_names |&gt; \n  select(!facility_name) |&gt; \n  pivot_longer(\n    cols = c(\"x2019\", \"x2020\", \"x2021\", \"x2022\", \"x2023\", \"x2024\"),\n    names_to = \"school_year\",\n    values_to = \"percentage\"\n  ) |&gt; \n  group_by(new_facility_name, school_year) |&gt; \n  arrange(new_facility_name, school_year) |&gt; \n    filter(!is.na(percentage)) |&gt; \n    mutate(school_year = school_year |&gt; str_remove(\"x\"))\n \n\nexemptions_name\n\n\n  \n\n\n\nPublic independent school districts\nFiltering to only include public independent school districts.\n\n exemptions_travis_isd &lt;- exemptions_name |&gt; \n  filter(str_detect(new_facility_name, \"ISD\"))\nexemptions_travis_isd\n\n\n  \n\n\n\nData takeaway: According to data from the Annual Survey of Immunization Status, most public independent school districts in Travis county have not seen major changes in the percent of K-12 students with a conscientious exemptions to one or more vaccine between the 2018-2019 and 2023-2024 school years, with Austin ISD and Eanes ISD decreasing slightly in rate and Del Valle ISD and Manor ISD increasing slightly in rate. However, Lake Travis ISD and Pflugerville ISD saw more dramatic changes, with Lake Travis increasing from 3.82% to 5.11% and Pflugerville decreasing from 1.8% to 0.3%.\nFiltering to only include private schools and public charter schools.\n\nexemptions_private &lt;- exemptions_name |&gt; \n  filter(!str_detect(new_facility_name, \"ISD\")) |&gt; \n  group_by(new_facility_name) |&gt; \n  filter(n_distinct(school_year) == 6) |&gt; \n  tail(60)\n  \n\nexemptions_private\n\n\n  \n\n\n\nPlotting different samples using the str_wrap function to visualize changes in private and charter schools.\n\nprivate_plot &lt;- ggplot(exemptions_private, aes(x = school_year, y = percentage)) +\n  geom_point() +\n  geom_line(aes(group = new_facility_name, color = new_facility_name))  +\n  facet_wrap(~ new_facility_name)\n\nprivate_plot\n\n\n\n\n\n\n\n\nData takeaway: Private and public charter schools in Travis county seem to vary significantly in trends for the percent of K-12 students with a conscientious, or nonmedical exemption to one or more vaccines, according to data from the Annual Survey of Immunization Status. Many have not seen significant changes in the past five years. Still, they retain exemption rates that are overwhelmingly higher than that of public independent school districts in the county.",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#charts-and-visualizations",
+    "href": "02-analysis.html#charts-and-visualizations",
+    "title": "Analysis",
+    "section": "Charts and visualizations",
+    "text": "Charts and visualizations",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#plotting-percentage-point-difference-over-time-for-all-of-texas",
+    "href": "02-analysis.html#plotting-percentage-point-difference-over-time-for-all-of-texas",
+    "title": "Analysis",
+    "section": "Plotting percentage point difference over time for all of Texas",
+    "text": "Plotting percentage point difference over time for all of Texas\n\n exemptions_tx_plot &lt;- ggplot(exemptions_texas,\n       aes(x = school_year, y = percentage)) +\n  geom_col(width = .85, fill = \"steelblue3\") +\n  geom_text(aes(label = percentage), vjust = 1.5, color = \"white\") +\n  labs(\n    title = str_wrap(\"Percentage of Texas K-12 students with nonmedical vaccine exemptions more than tripled since 2013-2014 school year\"),\n    subtitle = str_wrap(\"The percentage of Texas K-12 students with a conscientious exemption to at least one vaccine increased from 0.8% to 2.3% over the past 11 school years, according to the Annual Survey of Immunization Status. The rate of change sharply increased after the 2020-2021 school year, in which the effects of the COVID-19 pandemic on public attitude toward vaccinations was first observed.\"),\n    x = \"Year\", y = \"Percentage\",\n    caption = \"By Emily DeMotte\") +\n  theme_bw()\n  \nexemptions_tx_plot\n\n\n\n\n\n\n\nggsave(\"figures/exemptions-tx-plot.png\")\n\nSaving 7 x 5 in image",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#plotting-the-changes-from-2014-to-2024-in-the-five-most-populous-counties-in-texas",
+    "href": "02-analysis.html#plotting-the-changes-from-2014-to-2024-in-the-five-most-populous-counties-in-texas",
+    "title": "Analysis",
+    "section": "Plotting the changes from 2014 to 2024 in the five most populous counties in Texas",
+    "text": "Plotting the changes from 2014 to 2024 in the five most populous counties in Texas\nReference for scale_fill_brewer function: https://ggplot2.tidyverse.org/reference/scale_brewer.html\n\n populous_county_plot &lt;- exemptions_county_populous |&gt; \n  filter(school_year %in% c(2014, 2019, 2024),\n         !county == \"TEXAS\") |&gt; \n  ggplot(aes(x = county, y = percentage, fill = school_year)) +\n  geom_col(position = \"dodge\") +\n  scale_fill_brewer(palette = \"Blues\") +\n  labs(title = str_wrap(\"Nonmedical vaccine exemption rates for K-12 students on the rise in counties across Texas\"),\n       subtitle =  str_wrap(\"According to data from the Annual Survey of Immunization Status, 236 out of Texas' 254 counties have seen an increase in the percentage of students with a nonmedical, or conscientious, exemption to at least one vaccine since the 2013-2014 school year. In the five most populous counties, Tarrant county in north central Texas has seen the largest increase, while Travis county has held the highest exemption rates throughout.\"),\n    x = \"County\", y = \"Percentage\", color = \"School year\", caption = \"By Emily DeMotte\", fill = \"School Year\") +\ntheme_bw()\n\npopulous_county_plot \n\n\n\n\n\n\n\nggsave(\"figures/populous-county-plot.png\")\n\nSaving 7 x 5 in image",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#plotting-change-in-travis-county-public-independent-school-districts-compared-to-travis-county-as-a-whole",
+    "href": "02-analysis.html#plotting-change-in-travis-county-public-independent-school-districts-compared-to-travis-county-as-a-whole",
+    "title": "Analysis",
+    "section": "Plotting change in Travis county public independent school districts compared to Travis county as a whole",
+    "text": "Plotting change in Travis county public independent school districts compared to Travis county as a whole\n\nexemptions_travis_plot &lt;- exemptions_county_travis |&gt; filter(county == \"TRAVIS\")\n\n\nggplot() +\n  geom_point(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name)) +\n  geom_line(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name, group = new_facility_name)) +\n  geom_point(data = exemptions_travis_plot, aes(x = school_year, y = percentage), size = 2) +\n  geom_line(data = exemptions_travis_plot, aes(x = school_year, y = percentage, group = 1, linetype = \"TRAVIS COUNTY\"), size = 1, color = \"black\") +\n  labs(title = \"Travis county total vs Travis County public school districts\") \n\nWarning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.\nℹ Please use `linewidth` instead.\n\n\n\n\n\n\n\n\n\nTravis county vs Texas total\nReference for scale_color_manual function: https://ggplot2.tidyverse.org/reference/scale_manual.html\n\ntravis_texas_plot &lt;- ggplot(exemptions_county_travis,\n       aes(x = school_year, y = percentage)) +\n  geom_point(aes(color = county)) +\n  geom_line(aes(color = county, group = county)) +\n  scale_color_manual(values = c(\"steelblue3\", \"darkslategray4\")) +\n  labs(title = str_wrap(\"Nonmedical vaccine exemption rates for K-12 students in Travis County remain higher than statewide average, despite narrowing gap\"),\n  subtitle = str_wrap(\"The county's exemption rates rose and fell inversely with the statewide average between the 2018-2019 and 2021-2022 school years, but has since risen at slower rate, according to data from the Annual Survey of Immunization Status. As of the 2023-2024 school year, the county's average  sits 0.5 percentage points higher than the statewide average.\"),\n  x = \"School Year\", y = \"Percentage\", caption = \"By Emily DeMotte\", color = \"\") + theme_bw() \n\ntravis_texas_plot\n\n\n\n\n\n\n\nggsave(\"figures/travis-texas-plot.png\")\n\nSaving 7 x 5 in image",
+    "crumbs": [
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "02-analysis.html#creating-data-table-for-district-data",
+    "href": "02-analysis.html#creating-data-table-for-district-data",
+    "title": "Analysis",
+    "section": "Creating data table for district data",
+    "text": "Creating data table for district data\n\nexemptions_district_table &lt;- exemptions_district |&gt; \n  rename(\"2018-2019\" = \"x2019\", \"2019-2020\" = \"x2020\", \"2020-2021\" = \"x2021\", \"2021-2022\" = \"x2022\", \"2022-2023\" = \"x2023\", \"2023-2024\" = \"x2024\") |&gt; \n  datatable()  \n \n \nexemptions_district_table",
+    "crumbs": [
+      "Analysis"
+    ]
+  }
+]

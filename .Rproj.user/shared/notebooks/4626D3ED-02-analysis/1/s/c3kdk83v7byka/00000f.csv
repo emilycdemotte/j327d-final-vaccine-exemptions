@@ -1,0 +1,6 @@
+"0","exemptions_district_long |> "
+"0","   group_by(county, facility_name) |> "
+"0","  filter(school_year == ""x2024"","
+"0","         str_detect(facility_name, ""ISD"")) |> "
+"0","  filter(percentage > 5) |> "
+"0","  arrange(desc(percentage))"

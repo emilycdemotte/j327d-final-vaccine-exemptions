@@ -1,0 +1,7 @@
+"0","exemptions_district_isd <- exemptions_district |> "
+"0","  mutate(difference = x2024 - x2019) |> "
+"0","  select(county, facility_name, school_type, x2019, x2024, difference) |> "
+"0","  filter(str_detect(facility_name, ""ISD"")) |> "
+"0","   arrange(desc(x2024))"
+"0"," "
+"0","exemptions_district_isd"

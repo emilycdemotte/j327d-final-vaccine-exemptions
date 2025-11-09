@@ -1,0 +1,7 @@
+"0","district_18_19_cleaner <- district_18_19_name |> filter(!county == ""COUNTY"","
+"0","!str_detect(county, ""Annual"")) "
+"0","district_19_20_cleaner <- district_19_20_name |> filter(!county == ""COUNTY"", !str_detect(county, ""Annual"")) "
+"0","district_20_21_cleaner <- district_20_21_name |> filter(!county == ""COUNTY"", !str_detect(county, ""Annual"")) "
+"0","district_21_22_cleaner <- district_21_22_name |> filter(!county == ""COUNTY"", !str_detect(county, ""Annual"")) "
+"0","district_22_23_cleaner <- district_22_23_name |> filter(!county == ""COUNTY"", !str_detect(county, ""Annual"")) "
+"0","district_23_24_cleaner <- district_23_24_name |> filter(!county == ""COUNTY"", !str_detect(county, ""Annual"")) "

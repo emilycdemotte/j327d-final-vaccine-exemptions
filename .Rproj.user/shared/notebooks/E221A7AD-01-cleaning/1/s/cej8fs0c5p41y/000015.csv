@@ -1,0 +1,3 @@
+"0","districts_joined <- reduce(districts_list, full_join, by = c(""county"", ""facility_name""))"
+"0",""
+"0","districts_joined"

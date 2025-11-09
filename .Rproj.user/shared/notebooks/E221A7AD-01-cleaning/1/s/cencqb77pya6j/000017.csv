@@ -1,0 +1,23 @@
+"0","district_20_21_clean <- district_20_21_raw |> mutate("
+"0","    across(percentage, parse_number),"
+"0","    percentage = (percentage * 100) |> round_half_up(2),"
+"0","    facility_name = str_to_upper(facility_name),"
+"0","    county = str_to_upper(county))"
+"2","Warning: [38;5;232mThere was 1 warning in `mutate()`.[39m
+[38;5;232m[36mℹ[38;5;232m In argument: `across(percentage, parse_number)`.[39m
+Caused by warning:
+[33m![39m 32 parsing failures.
+row col expected                                                   actual
+ 53  -- a number Percentage of Students with a Conscientious
+Exemption
+106  -- a number Percentage of Students with a Conscientious
+Exemption
+159  -- a number Percentage of Students with a Conscientious
+Exemption
+212  -- a number Percentage of Students with a Conscientious
+Exemption
+265  -- a number Percentage of Students with a Conscientious
+Exemption
+... ... ........ ........................................................
+See problems(...) for more details."
+"0","district_20_21_clean"

@@ -1,0 +1,8 @@
+"0","exemptions_wide <- exemptions_clean |> "
+"0","  select(county, school_end_year, percentage)  |> "
+"0","  pivot_wider(names_from = school_end_year, values_from = percentage) |> "
+"0","  clean_names() |> "
+"0","  filter(!str_detect(county, ""Annual"")) |> "
+"0","  mutate(county = str_to_upper(county)) "
+"0",""
+"0","exemptions_wide"

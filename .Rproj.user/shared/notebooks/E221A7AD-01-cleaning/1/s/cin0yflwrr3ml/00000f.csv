@@ -1,0 +1,17 @@
+"0","district_21_22_raw <- read_excel(""data-raw/21-22_K-12_Conscientious_Exemptions_by_District.xlsx"", skip = 1, col_names = c(""county"", ""facility_name"", ""percentage""))"
+"0",""
+"0","district_21_22_raw |> glimpse()"
+"1","Rows: 1,743"
+"1",""
+"1","
+"
+"1","Columns: 3"
+"1",""
+"1","
+"
+"1","$ county        [3m[38;5;246m<chr>[39m[23m ""Anderson"", ""Anderson"", ""Anderson"", ""Anderson"", ""And…
+$ facility_name [3m[38;5;246m<chr>[39m[23m ""CAYUGA ISD"", ""NECHES ISD"", ""SLOCUM ISD"", ""FRANKSTON…
+$ percentage    [3m[38;5;246m<dbl>[39m[23m 0.0297, 0.0243, 0.0209, 0.0198, 0.0166, 0.0103, 0.00…"
+"1",""
+"1","
+"

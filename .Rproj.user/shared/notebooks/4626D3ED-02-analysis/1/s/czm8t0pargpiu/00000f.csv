@@ -1,0 +1,8 @@
+"0","ggplot() +"
+"0","  geom_point(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name)) +"
+"0","  geom_line(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name, group = new_facility_name)) +"
+"0","  geom_point(data = exemptions_travis_plot, aes(x = school_year, y = percentage), size = 2) +"
+"0","  geom_line(data = exemptions_travis_plot, aes(x = school_year, y = percentage, group = 1, linetype = ""TRAVIS COUNTY""), size = 1, color = ""black"") +"
+"0","  labs(title = ""Travis county total vs Travis County public school districts"") "
+"2","Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+Please use `linewidth` instead."

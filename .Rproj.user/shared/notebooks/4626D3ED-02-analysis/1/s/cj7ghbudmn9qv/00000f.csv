@@ -1,0 +1,5 @@
+"0","exemptions_county |> "
+"0","  mutate(difference = x2024 - x2014) |> "
+"0","  select(county, x2014, x2024, difference) |> "
+"0","  filter(difference >= 0) |> "
+"0","  arrange(desc(difference))"

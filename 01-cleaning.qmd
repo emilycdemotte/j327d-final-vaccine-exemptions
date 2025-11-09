@@ -1,0 +1,327 @@
+---
+title: "Cleaning"
+format: html
+---
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(readxl)
+```
+
+## Importing TIR data
+
+Although we decided I will not be using this data for the project, I wanted to keep this code in my notebook to refer back to in the future. 
+
+Importing the Texas Immunization Registry data downloaded from the Texas Department of State Health Services.
+
+```{r}
+tir_raw <- read_csv("data-raw/tir.csv") |> 
+  clean_names()
+```
+## Glimpsing at the data
+
+```{r}
+tir_raw |> glimpse()
+```
+ 
+## Creating a real date
+
+```{r}
+tir_date <- tir_raw |>
+  mutate(
+    date = my(paste(month, year, sep = " ")),
+    date_mo_label = month(date, label = TRUE)
+  ) |> 
+  rename(
+    date_year = year
+  )
+
+tir_date |> distinct(age_at_vaccination) |> arrange(age_at_vaccination)
+```
+
+## Creating a factor for age ranges
+
+
+```{r}
+tir_factor <- tir_date |> 
+  mutate(
+   age_inorder = fct_inorder(age_at_vaccination)
+  ) 
+
+tir_factor 
+```
+
+## Fixing numbers
+
+```{r}
+tir_number <- tir_factor |> mutate(
+  number_of_vaccinations = parse_number(number_of_vaccinations)
+)
+
+tir_number |> glimpse()
+```
+
+ 
+## Importing exemption data
+
+Importing the K-12 conscientious exemptions by county data downloaded from the Texas Department of State Health Services. It provides the percent of students with conscientious exemptions to at least one vaccine in each school district by school year. The data is collected from the Annual Survey of Immunization Status, which is sent to approximately 1,200 school districts and 1,000 accredited private schools in Texas. Although it is mandated by law, districts must self-report, so not all schools participate. 
+
+```{r}
+exemptions_raw <- read_excel("data-raw/2013_2024_Conscientious_Exemptions_K12.xlsx",
+           skip = 3) |> 
+  clean_names()
+
+exemptions_raw
+```
+
+## Pivoting longer
+
+```{r}
+exemptions_pivot <- exemptions_raw |> 
+  mutate(across(!county, parse_number)) |> 
+  pivot_longer(
+    cols = !county,
+    names_to = "school_year",
+    values_to = "percentage"
+  )
+
+exemptions_pivot
+```
+
+## Cleaning up
+
+```{r}
+exemptions_clean <- exemptions_pivot |> 
+  mutate(
+    school_year = school_year |> str_remove("x"), 
+    school_year = school_year |> str_replace("_", "-"),
+    school_year = school_year |> str_remove("_percent"),
+    school_end_year = school_year |> str_sub(6, 9),
+    percentage = (percentage * 100) |> round_half_up(2)
+  )
+
+exemptions_clean
+```
+
+## Pivoting wider for plotting purposes
+
+```{r}
+exemptions_wide <- exemptions_clean |> 
+  select(county, school_end_year, percentage)  |> 
+  pivot_wider(names_from = school_end_year, values_from = percentage) |> 
+  clean_names() |> 
+  filter(!str_detect(county, "Annual")) |> 
+  mutate(county = str_to_upper(county)) 
+
+exemptions_wide
+```
+ 
+## Exporting K-12 exemptions by county data (both wide and long)
+
+```{r}
+exemptions_wide |> write_rds("data-processed/01-county-exemptions-wide.rds")
+
+exemptions_clean |> write_rds("data-processed/01-county-exemptions-long.rds")
+```
+
+
+
+## Importing K-12 exemptions by district data
+
+Importing the K-12 conscientious exemptions by district data downloaded from the Texas Department of State Health Services. It provides the percent of students with conscientious exemptions to at least one vaccine in each school district by school year. The data is collected from the Annual Survey of Immunization Status, which is sent to approximately 1,200 school districts and 1,000 accredited private schools in Texas. Although it is mandated by law, districts must self-report, so not all schools participate. 
+
+
+2018-2019
+
+```{r}
+district_18_19_raw <- read_excel("data-raw/2018-2019-Conscientious-Exemptions-by-School-District_1.xlsx", skip = 2, col_names = c("county", "facility_name", "percentage"))
+
+district_18_19_raw |> glimpse()
+```
+
+2019-2020
+
+```{r}
+district_19_20_raw <- read_excel("data-raw/2019-2020-K-12-Conscientious-Exemptions-by-District.xlsx", skip = 1, col_names = c("county", "facility_name", "percentage"))
+
+district_19_20_raw |> glimpse()
+```
+
+2020-2021
+
+```{r}
+district_20_21_raw <- read_excel("data-raw/2020-2021-Conscientious-Exemptions-by-District.xlsx", skip = 1, col_names = c("county", "facility_name", "percentage"))
+
+district_20_21_raw |> glimpse()
+```
+
+2021-2022
+
+```{r}
+district_21_22_raw <- read_excel("data-raw/21-22_K-12_Conscientious_Exemptions_by_District.xlsx", skip = 1, col_names = c("county", "facility_name", "percentage"))
+
+district_21_22_raw |> glimpse()
+```
+
+2022-2023
+
+```{r}
+district_22_23_raw <- read_excel("data-raw/22-23_K-12_Conscientious_Exemptions_by_District.xlsx", skip = 1, col_names = c("county", "school_type", "facility_name", "percentage"))
+
+district_22_23_raw |> glimpse()
+```
+
+2023-2024
+
+```{r}
+district_23_24_raw <- read_excel("data-raw/23-24_K-12_Conscientious_Exemptions_by_District.xlsx", skip = 2, col_names = c("county", "school_type", "facility_name", "percentage"))
+
+district_23_24_raw |> glimpse()
+```
+
+## Cleaning up the values
+
+2018-2019
+
+```{r}
+district_18_19_clean <- district_18_19_raw |> 
+  mutate(
+    across(percentage, parse_number),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county))
+district_18_19_clean
+```
+
+2019-2020
+
+```{r}
+district_19_20_clean <- district_19_20_raw |> mutate(
+    across(percentage, parse_number),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county))
+district_19_20_clean
+```
+
+2020-2021
+
+```{r}
+district_20_21_clean <- district_20_21_raw |> mutate(
+    across(percentage, parse_number),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county))
+district_20_21_clean
+```
+
+2021-2022
+
+```{r}
+ district_21_22_clean <- district_21_22_raw |>  mutate(
+    percentage = parse_number(as.character(percentage)),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county))
+district_21_22_clean
+```
+
+2022-2023
+
+```{r}
+district_22_23_clean <- district_22_23_raw |>  mutate(
+    percentage = parse_number(as.character(percentage)),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county)) 
+district_22_23_clean
+```
+
+2023-2024
+
+```{r}
+district_23_24_clean <- district_23_24_raw |>  mutate(
+    percentage = parse_number(as.character(percentage)),
+    percentage = (percentage * 100) |> round_half_up(2),
+    facility_name = str_to_upper(facility_name),
+    county = str_to_upper(county)
+    )
+district_23_24_clean
+```
+
+
+
+## Renaming the columns
+
+```{r}
+district_18_19_name <- district_18_19_clean |> rename(x2019 = percentage)
+district_19_20_name <- district_19_20_clean |> rename(x2020 = percentage)
+district_20_21_name <- district_20_21_clean |> rename(x2021 = percentage)
+district_21_22_name <- district_21_22_clean |> rename(x2022 = percentage)
+district_22_23_name <- district_22_23_clean |> rename(x2023 = percentage)
+district_23_24_name <- district_23_24_clean |> rename(x2024 = percentage)
+```
+
+## Filtering to remove duplicate header columns 
+
+```{r}
+district_18_19_cleaner <- district_18_19_name |> filter(!county == "COUNTY",
+!str_detect(county, "Annual")) 
+district_19_20_cleaner <- district_19_20_name |> filter(!county == "COUNTY", !str_detect(county, "Annual")) 
+district_20_21_cleaner <- district_20_21_name |> filter(!county == "COUNTY", !str_detect(county, "Annual")) 
+district_21_22_cleaner <- district_21_22_name |> filter(!county == "COUNTY", !str_detect(county, "Annual")) 
+district_22_23_cleaner <- district_22_23_name |> filter(!county == "COUNTY", !str_detect(county, "Annual")) 
+district_23_24_cleaner <- district_23_24_name |> filter(!county == "COUNTY", !str_detect(county, "Annual")) 
+```
+
+## Creating a list of the datasets 
+
+```{r}
+
+districts_list <- list(district_18_19_cleaner, district_19_20_cleaner, district_20_21_cleaner, district_21_22_cleaner, district_22_23_cleaner, district_23_24_cleaner)
+
+ 
+
+```
+
+
+
+## Joining the data sets
+
+Reference for reduce function: [https://purrr.tidyverse.org/reference/reduce.html](url)
+
+```{r}
+districts_joined <- reduce(districts_list, full_join, by = c("county", "facility_name"))
+
+districts_joined
+```
+
+
+## Cleaning up the joined data
+
+Combining the school_type columns into one column and reordering the columns.
+
+Reference for coalesce function: [https://dplyr.tidyverse.org/reference/coalesce.html](url)
+
+```{r}
+districts_clean <- districts_joined |> mutate(
+  school_type = coalesce(school_type.x, school_type.y)
+) |> select(
+  !c("school_type.x", "school_type.y")
+) |> select(
+  county, facility_name, school_type, everything()
+)
+
+districts_clean
+ 
+```
+
+## Exporting K-12 exemptions by district data 
+
+```{r}
+districts_clean |> write_rds("data-processed/01-district-exemptions.rds")
+```
+

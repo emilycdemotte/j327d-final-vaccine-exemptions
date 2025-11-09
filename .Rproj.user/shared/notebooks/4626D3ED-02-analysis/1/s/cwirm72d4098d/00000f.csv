@@ -1,0 +1,6 @@
+"0","exemptions_district_long <- exemptions_district|> "
+"0","  pivot_longer("
+"0","    cols = c(""x2019"", ""x2020"", ""x2021"", ""x2022"", ""x2023"", ""x2024""),"
+"0","    names_to = ""school_year"","
+"0","    values_to = ""percentage"""
+"0","  )  "

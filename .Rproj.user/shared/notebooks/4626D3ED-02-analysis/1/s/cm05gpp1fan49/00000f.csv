@@ -1,0 +1,5 @@
+"0","exemptions_county_long |> "
+"0","  filter(school_year == ""x2024"") |> "
+"0","  group_by(county) |> "
+"0","  arrange(desc(percentage)) |> "
+"0","  filter(percentage >= 7)"

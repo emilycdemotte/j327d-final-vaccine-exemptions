@@ -1,0 +1,6 @@
+"0","district_18_19_name <- district_18_19_clean |> rename(x2019 = percentage)"
+"0","district_19_20_name <- district_19_20_clean |> rename(x2020 = percentage)"
+"0","district_20_21_name <- district_20_21_clean |> rename(x2021 = percentage)"
+"0","district_21_22_name <- district_21_22_clean |> rename(x2022 = percentage)"
+"0","district_22_23_name <- district_22_23_clean |> rename(x2023 = percentage)"
+"0","district_23_24_name <- district_23_24_clean |> rename(x2024 = percentage)"

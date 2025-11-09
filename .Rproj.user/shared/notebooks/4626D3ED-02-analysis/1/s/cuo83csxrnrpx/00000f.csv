@@ -1,0 +1,3 @@
+"0"," exemptions_travis_isd <- exemptions_name |> "
+"0","  filter(str_detect(new_facility_name, ""ISD""))"
+"0","exemptions_travis_isd"

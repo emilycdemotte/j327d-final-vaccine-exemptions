@@ -1,0 +1,526 @@
+---
+title: "Analysis"
+format: html
+---
+
+## Goals of this notebook
+
+Explore the Texas Department of State Health Services vaccine conscientious exemptions data from the 2013-2014 to 2023-2024 school years by both county and district. The district data is only available from the 2018-2019 to 2023-2024 school years.
+
+* Which counties have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine?
+* Which counties have the largest and smallest exemption rates overall?
+* Have any counties seen a decrease in the percentage of students with exemptions?
+* Which counties have reported that zero percent of students have exemptions, and for which years?
+* Which counties have not reported (NA) student exemption rates, and which years?
+* What is the total change from 2019 to 2024 for all of Texas?
+* Have student exemption rates changed from prior to and after when the COVID-19 pandemic began in 2020?
+* Which public school districts have had the largest and smallest change in the percentage of students with a conscientious exemption to at least one vaccine? Private schools?
+* Which public school districts have the largest and smallest exemption rates overall? Private schools?
+* Did public schools or private schools have higher exemption rates overall? If private, were those schools religious?
+* Did any districts/private schools not report for any given year or stop reporting?
+* Have any schools reported that zero percent of students have exemptions, and if so, for which years?
+
+
+## Setup
+
+```{r}
+
+#| label: setup
+#| message: false
+
+library(tidyverse)
+library(janitor)
+library(scales)
+library(ggthemes)
+library(DT)
+library(RColorBrewer)
+library(plotly)
+```
+
+## Importing cleaned data
+
+```{r}
+exemptions_county <- read_rds("data-processed/01-county-exemptions-wide.rds")
+
+exemptions_district <- read_rds("data-processed/01-district-exemptions.rds")
+```
+
+
+
+## Counties that did not report exemptions
+
+Pivoting the data longer and filtering for NA values to determine which counties did not report exemptions and for which years. 
+
+```{r}
+exemptions_county_long <- exemptions_county |> 
+  pivot_longer(
+    cols = !county,
+    names_to = "school_year",
+    values_to = "percentage"
+  )  
+
+exemptions_county_long |> 
+  filter(is.na(percentage)) |> 
+  count(county) |> 
+  arrange(desc(n)) 
+```
+
+Data takeaway: While 16 out of Texas' 254 counties did not report student conscientious exemption data to the Annual Survey of Immunization Status for one or more years between the 2013-2014 and 2023-2024 school years, Loving county was the only to not report at all. Located in West Texas, Loving county has a population of only 64 people, according to the 2020 Census. 
+
+## Counties that reported zero percent exemptions
+
+Filtering for zero percent.
+
+```{r}
+exemptions_county_long |> 
+  filter(
+    percentage == "0"
+  ) |> 
+  count(county) |> 
+  arrange(desc(n))
+```
+
+Data takeaway: Between the 2013-2014 and 2023-2024 school years, 48 out of Texas' 254 counties reported at least one year that zero percent of students had conscientious exemptions for at least one vaccine, according to data from the Annual Survey of Immunization Status. 
+
+## Percentage point difference for all of Texas 
+
+2014 to 2024 only
+
+Filtering for Texas, grouping by county and years and summarizing to find the difference in percentage points between the years.
+
+ 
+```{r}
+exemptions_county |> 
+  filter(county == "TEXAS") |> 
+  mutate(difference = x2024 - x2014) |> 
+  select(county, x2014, x2024, difference) |> 
+  filter(difference >= 0) |> 
+  arrange(desc(difference))
+  
+```
+
+Data takeaway: Between the 2013-2014 and 2023-2024 school years, the percentage of K-12 students in Texas with a conscientious exemption to at least one vaccine increased by 1.56 percentage points, according to data from the Annual Survey of Immunization Status. 
+
+
+All years included:
+
+Using the long data and filtering for Texas and years, grouping by county and using mutate function to find the difference in percentage points between each year. 
+
+Reference for lag function: [https://dplyr.tidyverse.org/reference/lead-lag.html](url)
+
+```{r}
+ exemptions_texas <- exemptions_county_long |> 
+  filter(school_year >= "x2014") |> 
+  group_by(county) |> 
+  mutate(difference = percentage - lag(percentage),
+         school_year = school_year |> str_remove("x"), 
+         school_year = as.numeric(as.character(school_year))) |> 
+  filter(county == "TEXAS")
+
+exemptions_texas
+```
+
+Using this for plotting
+
+## Percentage point difference for each county
+
+2014 to 2024 only: 
+
+Using mutate to find the difference in percentage points between the years.
+
+```{r}
+exemptions_county |> 
+  mutate(difference = x2024 - x2014) |> 
+  select(county, x2014, x2024, difference) |> 
+  filter(difference >= 0) |> 
+  arrange(desc(difference))
+```
+
+Data takeaway: Out of Texas' 254 counties, 236 saw an increase in the percentage of K-12 students with a conscientious exemption to at least one vaccine between the 2013-2014 and 2023-2024 school years, according to data from the Annual Survey of Immunization Status. Crosby and Bell counties saw the largest increase, with 23 and 18.3 percentage points, respectively.
+
+
+All years included:
+
+Using the long data and filtering by year, grouping by county and using mutate function to find the difference in percentage points between each year. 
+
+```{r}
+exemptions_county_long |> 
+  filter(school_year >= "x2014") |> 
+  group_by(county) |> 
+  mutate(difference = percentage - lag(percentage))
+    
+```
+
+
+Removing the 'x' in front of the school years, turning the school years column into numeric, and filtering for the five most populous counties in Texas to plot with.
+
+```{r}
+exemptions_county_populous <- exemptions_county_long |> 
+  filter(school_year >= "x2014") |> 
+  group_by(county) |> 
+  mutate(difference = percentage - lag(percentage),
+         school_year = school_year |> str_remove("x")) |> 
+  filter(county %in% c("HARRIS", "TARRANT", "DALLAS", "BEXAR", "TRAVIS", "TEXAS"))
+
+  
+ 
+ exemptions_county_populous 
+```
+
+## Largest and smallest exemption rates overall in 2014 and 2024
+
+Using the long data and filtering for each year, grouping by county, and arranging by ascending and descending percentage value.
+
+2014:
+
+```{r}
+exemptions_county_long |> 
+  filter(school_year == "x2014") |> 
+  group_by(county) |> 
+  arrange(desc(percentage))
+```
+
+
+```{r}
+exemptions_county_long |> 
+  filter(school_year == "x2014") |> 
+  group_by(county) |> 
+  arrange(percentage) |> 
+  filter(percentage == 0)
+```
+
+2024:
+
+```{r}
+exemptions_county_long |> 
+  filter(school_year == "x2024") |> 
+  group_by(county) |> 
+  arrange(desc(percentage)) |> 
+  filter(percentage >= 7)
+```
+
+```{r}
+exemptions_county_long |> 
+  filter(school_year == "x2024") |> 
+  group_by(county) |>
+  arrange(percentage) |> 
+  head()
+```
+
+Data takeaway: For the 2013-2014 school year, 24 out of Texas' 254 counties reported that zero percent of K-12 students had a conscientious exemption to at least one vaccine, according to data from the  Annual Survey of Immunization Status. At 5 percent, Lampasas county held the largest percentage of students with exemptions. However, for the 2023-2024 school year, only two counties reported that zero percent of students had exemptions, and the largest percentage jumped to 23.7 percent in Crosby county. 
+
+
+
+## District specific data
+
+
+## Pivoting district data longer
+
+Pivoting longer to make analysis easier.
+
+```{r}
+exemptions_district_long <- exemptions_district|> 
+  pivot_longer(
+    cols = c("x2019", "x2020", "x2021", "x2022", "x2023", "x2024"),
+    names_to = "school_year",
+    values_to = "percentage"
+  )  
+```
+
+
+## Travis county and Texas as whole 
+
+Filtering for Travis county and Texas total and removing the x in front of the school years to plot with.
+
+```{r}
+exemptions_county_travis <- exemptions_county_long |> 
+  filter(county == "TRAVIS" | county == "TEXAS") |> 
+  mutate(school_year = school_year |> str_remove("x"))
+
+exemptions_county_travis
+```
+
+Data takeaway: Between the 2013-2014 and 2023-2024 school years, Travis county has maintained a higher nonmedical vaccine exemption rate than the statewide average for K-12 students, despite a narrowing gap. For the 2023-2024 school year, 2.8% of K-12 students in Travis county held nonmedical vaccine exemptions, compared to the state average of 2.3%. 
+
+
+## Percentage point difference for public school ISDs
+
+Using mutate to find the difference between the 2018-2019 and 2023-2024 school year exemption rates, filtering for public schools and using str_detect to remove charter schools and include only independent school districts.
+
+2019 to 2024
+
+```{r}
+exemptions_district_isd <- exemptions_district |> 
+  mutate(difference = x2024 - x2019) |> 
+  select(county, facility_name, school_type, x2019, x2024, difference) |> 
+  filter(str_detect(facility_name, "ISD")) |> 
+   arrange(desc(x2024))
+ 
+exemptions_district_isd
+```
+
+Data takeaway: Out of over 1,000 public independent school districts in the state of Texas, at least 796 reported an increase in the percentage of K-12 students with a conscientious exemption to at least one vaccine between the 2018-2019 and 2023-2024 school years, according to data from the Annual Survey of Immunization Status. Loop ISD in Gaines County saw the largest increase, from 13% in the 2018-2019 school year to 48% in the 2023-2024 school year. As of the 2023-2024 school year, the district had only 143 students total. 
+
+
+All years included
+
+```{r}
+exemptions_district_long |> 
+  group_by(county, facility_name) |>
+  filter(school_type == "Public School",
+         str_detect(facility_name, "ISD")) |> 
+  mutate(difference = percentage - lag(percentage))
+```
+
+May use this for plotting purposes
+
+## Schools w/ highest and lowest exemption rates
+
+Filtering for school year and school type, grouping by county and facility name and arranging by descending and ascending percentages to find which schools had the highest and lowest exemption rates in both the 2018-2019 and 2023-2024 school years.
+
+2019- private and charter:
+
+```{r}
+exemptions_district_long |> 
+  filter(school_year == "x2019",
+         !str_detect(facility_name, "ISD")) |> 
+  group_by(county, facility_name) |> 
+  filter(percentage > 5) |> 
+  arrange(desc(percentage))
+```
+
+2019- public independent school districts:
+
+```{r}
+exemptions_district_long |> 
+  filter(school_year == "x2019",
+         str_detect(facility_name, "ISD")) |> 
+  group_by(county, facility_name) |> 
+  filter(percentage > 5) |> 
+  arrange(desc(percentage)) 
+```
+
+2024 - private and charter schools:
+
+```{r}
+exemptions_district_long |> 
+  filter(school_year == "x2024",
+         !str_detect(facility_name, "ISD")) |> 
+  group_by(county, facility_name) |> 
+  filter(percentage > 5) |> 
+  arrange(desc(percentage)) 
+```
+
+2024- public independent school districts:
+
+```{r}
+exemptions_district_long |> 
+   group_by(county, facility_name) |> 
+  filter(school_year == "x2024",
+         str_detect(facility_name, "ISD")) |> 
+  filter(percentage > 5) |> 
+  arrange(desc(percentage))
+```
+
+Data takeaway: Between the 2018-2019 and 2023-2024 school years, both public and private schools in Texas have largely seen a significant increase in the percentage of K-12 students with conscientious exemptions to at least one vaccine, according to data from the Annual Survey of Immunization Status. Overwhelmingly, public charter schools and private schools report higher exemption rates than public independent schools districts. 
+
+In 2018-2019 school year, 163 out of 1,191, or 13.7% of private schools and public charter schools in Texas that reported exemption rates reported rates over 5%. This number jumped to 229 schools, or 19.2%, for the 2023-2024 school year.
+
+Although public independent school districts consistently report lower exemption rates than private and public chart schools, they have also seen increases statewide. In the 2018-2019 school year, only 20 out of 1,052, or less than 2% of districts that reported exemption rates reported rates over 5%. This number jumped to 109 districts, or 10.4%, for the 2023-2024 school year. 
+
+
+## Fixing repeat school names in Travis county for region-specific analysis
+
+Filtering to include only Travis county and using mutate and case_match to rename schools that have been recorded under different names for different years. 
+
+```{r}
+exemptions_district_names <- exemptions_district |>
+  filter(county == "TRAVIS") |>
+  mutate(
+    new_facility_name = case_match(
+      facility_name,
+      "TEXAS SCH FOR THE BLIND & VISUALLY IMPAI" ~ "TEXAS SCH FOR THE BLIND & VISUALLY IMPAIRED",
+      "CATHEDRAL SCHOOL OF ST. MARY" ~ "CATHEDRAL SCHOOL OF ST. MARY - AUSTIN",
+      "UNIVERSITY OF TEXAS ELEMENTARY CHARTER S" ~ "UNIVERSITY OF TEXAS ELEMENTARY CHARTER SCHOOL",
+      "ST. LOUIS SCHOOL - AUSTIN" ~ "ST. LOUIS CATHOLIC SCHOOL",
+      "HARMONY PUBLIC SCHOOLS - CENTRAL TEXAS" ~ "HARMONY SCIENCE ACADEMY (AUSTIN)",
+      "RAWSON-SAUNDERS SCHOOL" ~ "RAWSON SAUNDERS SCHOOL",
+      "KIPP AUSTIN PUBLIC SCHOOLS INC" ~ "KIPP TEXAS PUBLIC SCHOOLS",
+      "REDEEMER LUTHERAN SCHOOL" ~ "REDEEMER LUTHERAN SCHOOL AUSTIN",
+      "SAN JUAN DIEGO CATHOLIC HIGH SCHOOL" ~ "SAN JUAN DIEGO CATHOLIC HIGH SCHOOL - AUSTIN",
+      "
+VERITAS ACADEMY" ~ "VERITAS ACADEMY (NAUMS)",
+.default = facility_name
+    ) ,
+.after = facility_name
+  )
+
+exemptions_district_names 
+```
+
+## Change in exemption rates for Travis county schools
+
+Removing the facility_name column, pivoting the data longer, grouping and arranging by new_facility_name and school_year, filtering to remove rows where percentage is NA, and using mutate and str_remove to remove the x from in front of each school year. 
+
+All schools
+
+```{r}
+exemptions_name <- exemptions_district_names |> 
+  select(!facility_name) |> 
+  pivot_longer(
+    cols = c("x2019", "x2020", "x2021", "x2022", "x2023", "x2024"),
+    names_to = "school_year",
+    values_to = "percentage"
+  ) |> 
+  group_by(new_facility_name, school_year) |> 
+  arrange(new_facility_name, school_year) |> 
+    filter(!is.na(percentage)) |> 
+    mutate(school_year = school_year |> str_remove("x"))
+ 
+
+exemptions_name
+  
+
+```
+
+
+Public independent school districts
+
+Filtering to only include public independent school districts. 
+
+```{r}
+ exemptions_travis_isd <- exemptions_name |> 
+  filter(str_detect(new_facility_name, "ISD"))
+exemptions_travis_isd
+```
+
+Data takeaway: According to data from the Annual Survey of Immunization Status, most public independent school districts in Travis county have not seen major changes in the percent of K-12 students with a conscientious exemptions to one or more vaccine between the 2018-2019 and 2023-2024 school years, with Austin ISD and Eanes ISD decreasing slightly in rate and Del Valle ISD and Manor ISD increasing slightly in rate. However, Lake Travis ISD and Pflugerville ISD saw more dramatic changes, with Lake Travis increasing from 3.82% to 5.11% and Pflugerville decreasing from 1.8% to 0.3%. 
+
+
+
+Filtering to only include private schools and public charter schools.
+
+```{r}
+exemptions_private <- exemptions_name |> 
+  filter(!str_detect(new_facility_name, "ISD")) |> 
+  group_by(new_facility_name) |> 
+  filter(n_distinct(school_year) == 6) |> 
+  tail(60)
+  
+
+exemptions_private
+```
+
+Plotting different samples using the str_wrap function to visualize changes in private and charter schools.
+
+```{r}
+private_plot <- ggplot(exemptions_private, aes(x = school_year, y = percentage)) +
+  geom_point() +
+  geom_line(aes(group = new_facility_name, color = new_facility_name))  +
+  facet_wrap(~ new_facility_name)
+
+private_plot
+```
+
+Data takeaway: Private and public charter schools in Travis county seem to vary significantly in trends for the percent of K-12 students with a conscientious, or nonmedical exemption to one or more vaccines, according to data from the Annual Survey of Immunization Status. Many have not seen significant changes in the past five years. Still, they retain exemption rates that are overwhelmingly higher than that of public independent school districts in the county.
+
+
+
+## Charts and visualizations
+
+## Plotting percentage point difference over time for all of Texas
+
+```{r}
+ exemptions_tx_plot <- ggplot(exemptions_texas,
+       aes(x = school_year, y = percentage)) +
+  geom_col(width = .85, fill = "steelblue3") +
+  geom_text(aes(label = percentage), vjust = 1.5, color = "white") +
+  labs(
+    title = str_wrap("Percentage of Texas K-12 students with nonmedical vaccine exemptions more than tripled since 2013-2014 school year"),
+    subtitle = str_wrap("The percentage of Texas K-12 students with a conscientious exemption to at least one vaccine increased from 0.8% to 2.3% over the past 11 school years, according to the Annual Survey of Immunization Status. The rate of change sharply increased after the 2020-2021 school year, in which the effects of the COVID-19 pandemic on public attitude toward vaccinations was first observed."),
+    x = "Year", y = "Percentage",
+    caption = "By Emily DeMotte") +
+  theme_bw()
+  
+exemptions_tx_plot
+
+ggsave("figures/exemptions-tx-plot.png")
+```
+
+## Plotting the changes from 2014 to 2024 in the five most populous counties in Texas
+
+Reference for scale_fill_brewer function: [https://ggplot2.tidyverse.org/reference/scale_brewer.html](url)
+
+```{r}
+ populous_county_plot <- exemptions_county_populous |> 
+  filter(school_year %in% c(2014, 2019, 2024),
+         !county == "TEXAS") |> 
+  ggplot(aes(x = county, y = percentage, fill = school_year)) +
+  geom_col(position = "dodge") +
+  scale_fill_brewer(palette = "Blues") +
+  labs(title = str_wrap("Nonmedical vaccine exemption rates for K-12 students on the rise in counties across Texas"),
+       subtitle =  str_wrap("According to data from the Annual Survey of Immunization Status, 236 out of Texas' 254 counties have seen an increase in the percentage of students with a nonmedical, or conscientious, exemption to at least one vaccine since the 2013-2014 school year. In the five most populous counties, Tarrant county in north central Texas has seen the largest increase, while Travis county has held the highest exemption rates throughout."),
+    x = "County", y = "Percentage", color = "School year", caption = "By Emily DeMotte", fill = "School Year") +
+theme_bw()
+
+populous_county_plot 
+
+ggsave("figures/populous-county-plot.png")
+```
+
+
+## Plotting change in Travis county public independent school districts compared to Travis county as a whole
+
+```{r}
+exemptions_travis_plot <- exemptions_county_travis |> filter(county == "TRAVIS")
+```
+
+
+```{r}
+ggplot() +
+  geom_point(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name)) +
+  geom_line(data = exemptions_travis_isd, aes(x = school_year, y = percentage, color = new_facility_name, group = new_facility_name)) +
+  geom_point(data = exemptions_travis_plot, aes(x = school_year, y = percentage), size = 2) +
+  geom_line(data = exemptions_travis_plot, aes(x = school_year, y = percentage, group = 1, linetype = "TRAVIS COUNTY"), size = 1, color = "black") +
+  labs(title = "Travis county total vs Travis County public school districts") 
+
+ 
+```
+
+
+Travis county vs Texas total
+
+Reference for scale_color_manual function: [https://ggplot2.tidyverse.org/reference/scale_manual.html](url)
+
+```{r}
+travis_texas_plot <- ggplot(exemptions_county_travis,
+       aes(x = school_year, y = percentage)) +
+  geom_point(aes(color = county)) +
+  geom_line(aes(color = county, group = county)) +
+  scale_color_manual(values = c("steelblue3", "darkslategray4")) +
+  labs(title = str_wrap("Nonmedical vaccine exemption rates for K-12 students in Travis County remain higher than statewide average, despite narrowing gap"),
+  subtitle = str_wrap("The county's exemption rates rose and fell inversely with the statewide average between the 2018-2019 and 2021-2022 school years, but has since risen at slower rate, according to data from the Annual Survey of Immunization Status. As of the 2023-2024 school year, the county's average  sits 0.5 percentage points higher than the statewide average."),
+  x = "School Year", y = "Percentage", caption = "By Emily DeMotte", color = "") + theme_bw() 
+
+travis_texas_plot
+
+ggsave("figures/travis-texas-plot.png")
+```
+
+ 
+
+
+## Creating data table for district data
+
+```{r}
+exemptions_district_table <- exemptions_district |> 
+  rename("2018-2019" = "x2019", "2019-2020" = "x2020", "2020-2021" = "x2021", "2021-2022" = "x2022", "2022-2023" = "x2023", "2023-2024" = "x2024") |> 
+  datatable()  
+ 
+ 
+exemptions_district_table
+```
+
+
+
+

@@ -1,0 +1,6 @@
+"0","tir_factor <- tir_date |> "
+"0","  mutate("
+"0","   age_inorder = fct_inorder(age_at_vaccination)"
+"0","  ) "
+"0",""
+"0","tir_factor "

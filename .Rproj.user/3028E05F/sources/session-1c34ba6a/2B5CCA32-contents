@@ -1,0 +1,42 @@
+---
+title: "J 327D Reporting with Data Final Project: Nonmedical vaccine exemption rates among K-12 students in Texas on the rise"
+author: "Emily DeMotte"
+---
+
+
+Nonmedical vaccine exemption rates for Texas schoolchildren are on the rise in both public and private schools across the state amid growing public sentiments of vaccine skepticism. Over the past 11 school years, the percentage of K-12 students in Texas with nonmedical, or conscientious, exemptions to at least one vaccine more than tripled, according to data from the Texas Department of State Health Services. In the years following the onset of the COVID-19 pandemic, these rates saw sharp increases. 
+
+Publishable chart:
+
+![](figures/exemptions-tx-plot.png)
+
+Conscientious vaccine exemption data for school-aged children in Texas is collected each year by the Annual Survey of Immunization Status, which is mailed to approximately 1,200 public school districts and 1,000 accredited private schools in the state. Although the survey is mandated by law, the data is self reported, and not all schools participate each year, according to the department. Additionally, the data is limited by some variation in the names recorded for schools from year to year. While the county-level data includes the 2013-2014 through 2023-2024 school years, the district-level data includes only the 2018-2019 through 2023-2024 school years. The data can be found here: [https://www.dshs.texas.gov/immunizations/data/school/conscientious-exemptions](url)
+
+First introduced by the Texas legislature in 2003, conscientious vaccine exemptions allow parents to request vaccine exemptions for their children beyond medical or religious necessity. According to the health services department, K-12 students in Texas must receive up to seven different immunizations for various illnesses in order to enroll in school, including Polio, Measles, Mumps, and Rubella (MMR) and Tetanus. 
+
+Out of Texas' 254 counties, 236 saw an increase vaccine exemptions rates between the 2013-2014 and 2023-2024 school years, including the state's most populous counties. Crosby and Bell counties saw the largest increase, with 23 and 18.3 percentage points, respectively.
+
+Publishable chart:
+
+![](figures/populous-county-plot.png)
+
+The percentage of a population that must be vaccinated against a disease in order to achieve herd immunity varies by disease, according to the World Health Organization. However, measles, which the state of Texas has seen a record-breaking 646 cases of since late January as of April 25, requires at least 95% of a population to be vaccinated in order to achieve herd immunity. Since the 2018-2019 school year, both private and public schools in Texas have seen an increase in the number of schools with nonmedical exemption rates over 5%, not including religious exemptions. 
+
+In 2018-2019 school year, 163 out of 1,191 private schools and public charter schools, or 13.7%, reported rates over 5%. This number jumped to 229 schools, or 19.2%, for the 2023-2024 school year.
+
+Although public independent school districts consistently report lower exemption rates than private and public charter schools, they have also seen increases in exemption rates statewide. In the 2018-2019 school year, only 20 out of 1,052, or less than 2% of districts reported exemption rates over 5%. This number jumped to 109 districts, or 10.4%, for the 2023-2024 school year. 
+
+Other findings from our data analysis include:
+
+ 
+* For the 2013-2014 school year, 24 out of Texas' 254 counties reported that zero percent of K-12 students had a conscientious exemption to at least one vaccine. At 5%, Lampasas county held the largest percentage of students with exemptions. However, for the 2023-2024 school year, only two counties reported that zero percent of students had exemptions, and the largest percentage jumped to 23.7% in Crosby county. 
+* Out of over 1,000 public independent school districts in the state of Texas, at least 796 reported an increase in the percentage of K-12 students with vaccine exemptions between the 2018-2019 and 2023-2024 school years. Loop ISD in Gaines County saw the largest increase, from 13% in the 2018-2019 school year to 48% in the 2023-2024 school year. As of the 2023-2024 school year, the district had only 143 students total. Gaines County, located in in West Texas, has been the epicenter of the recent measles outbreak with over 60% of the state's cases. Of the two school-aged children who have died from the outbreak, at least one was confirmed to be a resident of Gaines County. Both children were unvaccinated. 
+* Between the 2013-2014 and 2023-2024 school years, Travis county has maintained a higher nonmedical vaccine exemption rate than the statewide average for K-12 students, despite a narrowing gap. For the 2023-2024 school year, 2.8% of K-12 students in Travis county held nonmedical vaccine exemptions, compared to the state average of 2.3%. 
+
+Publishable chart:
+
+![](figures/travis-texas-plot.png)
+
+* Most public independent school districts in Travis county have not seen major changes in the percentage of K-12 students with vaccine exemptions between the 2018-2019 and 2023-2024 school years, with Austin ISD and Eanes ISD decreasing slightly in rate and Del Valle ISD and Manor ISD increasing slightly in rate. However, Lake Travis ISD and Pflugerville ISD saw more dramatic changes, with Lake Travis increasing from 3.82% to 5.11% and Pflugerville decreasing from 1.8% to 0.3%. 
+* Private and public charter schools in Travis county seem to vary significantly in trends for the percentage of K-12 students with vaccine exemptions. Many have not seen significant changes in the past five years. Still, they retain exemption rates that are overwhelmingly higher than that of public independent school districts in the county.
+

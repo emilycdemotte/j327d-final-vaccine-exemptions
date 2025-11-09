@@ -1,0 +1,17 @@
+"0","district_18_19_raw <- read_excel(""data-raw/2018-2019-Conscientious-Exemptions-by-School-District_1.xlsx"", skip = 2, col_names = c(""county"", ""facility_name"", ""percentage""))"
+"0",""
+"0","district_18_19_raw |> glimpse()"
+"1","Rows: 1,788"
+"1",""
+"1","
+"
+"1","Columns: 3"
+"1",""
+"1","
+"
+"1","$ county        [3m[38;5;246m<chr>[39m[23m ""Anderson"", ""Anderson"", ""Anderson"", ""Anderson"", ""And…
+$ facility_name [3m[38;5;246m<chr>[39m[23m ""Cayuga ISD"", ""Elkhart ISD"", ""Frankston ISD"", ""Neche…
+$ percentage    [3m[38;5;246m<chr>[39m[23m ""0.021800"", ""0.003200"", ""0.017500"", ""0.014200"", ""0.0…"
+"1",""
+"1","
+"

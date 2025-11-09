@@ -1,0 +1,17 @@
+"0","exemptions_pivot <- exemptions_raw |> "
+"0","  mutate(across(!county, parse_number)) |> "
+"0","  pivot_longer("
+"0","    cols = !county,"
+"0","    names_to = ""school_year"","
+"0","    values_to = ""percentage"""
+"0","  )"
+"2","Warning: [38;5;232mThere were 11 warnings in `mutate()`.
+The first warning was:[39m
+[38;5;232m[36mℹ[38;5;232m In argument: `across(!county, parse_number)`.[39m
+Caused by warning:
+[33m![39m 2 parsing failures.
+row col expected actual
+ 51  -- a number   NR**
+151  -- a number   NR**
+[38;5;232m[36mℹ[38;5;232m Run ]8;;ide:run:dplyr::last_dplyr_warnings()dplyr::last_dplyr_warnings()]8;; to see the 10 remaining warnings.[39m"
+"0","exemptions_pivot"

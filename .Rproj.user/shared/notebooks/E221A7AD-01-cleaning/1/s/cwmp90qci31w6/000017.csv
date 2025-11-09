@@ -1,0 +1,6 @@
+"0","district_22_23_clean <- district_22_23_raw |>  mutate("
+"0","    percentage = parse_number(as.character(percentage)),"
+"0","    percentage = (percentage * 100) |> round_half_up(2),"
+"0","    facility_name = str_to_upper(facility_name),"
+"0","    county = str_to_upper(county)) "
+"0","district_22_23_clean"

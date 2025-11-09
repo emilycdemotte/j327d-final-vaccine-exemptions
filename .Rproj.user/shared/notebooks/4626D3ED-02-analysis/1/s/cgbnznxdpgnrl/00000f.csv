@@ -1,0 +1,6 @@
+"0","exemptions_district_long |> "
+"0","  filter(is.na(percentage),"
+"0","         !str_detect(county, ""IMMUNIZATION"")) |> "
+"0","  group_by(county, facility_name) |> "
+"0","  count(facility_name) |> "
+"0","  arrange(desc(n)) "

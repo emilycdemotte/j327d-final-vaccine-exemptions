@@ -1,0 +1,4 @@
+"0","exemptions_county_long |> "
+"0","  filter(school_year >= ""x2014"") |> "
+"0","  group_by(county) |> "
+"0","  mutate(difference = percentage - lag(percentage))"

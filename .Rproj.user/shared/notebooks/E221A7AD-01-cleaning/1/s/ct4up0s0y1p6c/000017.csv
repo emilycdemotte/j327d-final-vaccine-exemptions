@@ -1,0 +1,5 @@
+"0","exemptions_raw <- read_excel(""data-raw/2013_2024_Conscientious_Exemptions_K12.xlsx"","
+"0","           skip = 3) |> "
+"0","  clean_names()"
+"0",""
+"0","exemptions_raw"
